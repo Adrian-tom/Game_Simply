@@ -54,11 +54,19 @@ namespace GraSimply.Logika.Wolny
             {
                 k.Akcje.Add(Akcja("a:magazyn", "Magazyn", "T", "magazyn", s.PrzyObozie(), false));
             }
-            k.Akcje.Add(Akcja("a:osada", s.TrybMiasta ? "Rada" : "Osada", "Tab", "osada", true, s.PanelOtwarty));
+            k.Akcje.Add(Akcja("a:osada", s.TrybMiasta ? "Rada" : "Osada", "Tab", "osada", true, s.PanelOtwarty && !s.HandelOtwarty && !s.BadaniaOtwarte));
             if (!s.KameraMiejska)
             {
                 k.Akcje.Add(Akcja("a:jedz", "Jedz", "F", "jedz", s.MoznaJesc, false));
                 k.Akcje.Add(Akcja("a:spij", "Śpij", "Z", "spij", s.MiejsceSnu() != null, s.Spi));
+            }
+            if (s.WozyKarawanseraju > 0)
+            {
+                k.Akcje.Add(Akcja("t:otworz", "Handel", "M", "targ", true, s.HandelOtwarty));
+            }
+            if (s.Budowle.ContainsValue("skryptorium"))
+            {
+                k.Akcje.Add(Akcja("n:otworz", "Badania", "N", "skryptorium", true, s.BadaniaOtwarte));
             }
             if (s.TrybMiasta)
             {
@@ -67,6 +75,16 @@ namespace GraSimply.Logika.Wolny
             if (s.Gosc != null)
             {
                 k.Akcje.Add(Akcja("g:otworz", "Przybysz", "G", "osada", true, s.GoscOtwarty));
+            }
+            if (s.HandelOtwarty)
+            {
+                KafelkiHandlu(s, k);
+                return k;
+            }
+            if (s.BadaniaOtwarte)
+            {
+                KafelkiBadan(s, k);
+                return k;
             }
             if (s.GoscOtwarty && s.Gosc != null)
             {
@@ -155,6 +173,67 @@ namespace GraSimply.Logika.Wolny
             return k;
         }
 
+        private static void KafelkiHandlu(SwiatWolny s, KafelkiWolne k)
+        {
+            if (s.PartnerHandlu == null)
+            {
+                foreach (PartnerHandlowy p in SwiatWolny.Partnerzy)
+                {
+                    var drogo = SwiatWolny.CenySurowcow.Keys.OrderByDescending(r => s.Cena(p.Id, r) / (double)SwiatWolny.CenySurowcow[r]).Take(3)
+                                .Select(r => $"{SwiatWolny.NazwaSurowca(r)} {s.Cena(p.Id, r)} zł");
+                    var w = new Kafelek { Id = "t:p:" + p.Id, Nazwa = p.Nazwa, Ikona = "targ", Stan = ($"{p.Odleglosc * 2 + 1} dni", true) };
+                    // Osobne części opisu: panel zawija je między słowami zamiast ucinać za krawędzią.
+                    bool pierwszy = true;
+                    foreach (string d in drogo)
+                    {
+                        w.Opis.Add(((pierwszy ? "drogo kupują: " : "") + d, true));
+                        pierwszy = false;
+                    }
+                    k.Decyzje.Add(w);
+                }
+                return;
+            }
+            // Tylko to, co jest w magazynie, i najwyżej sześć pozycji: od najcenniejszych w tej osadzie.
+            IEnumerable<string> towary = SwiatWolny.CenySurowcow.Keys
+                .Where(r => s.Obozowisko.Surowce.Wez(r) > 0)
+                .OrderByDescending(r => s.Cena(s.PartnerHandlu, r) * s.Obozowisko.Surowce.Wez(r))
+                .Take(SwiatWolny.TowarowWPanelu);
+            foreach (string r in towary)
+            {
+                int masz = s.Obozowisko.Surowce.Wez(r) - s.Ladunek.Wez(r);
+                var w = new Kafelek { Id = "t:+:" + r, Nazwa = SwiatWolny.NazwaSurowca(r), Ikona = r, Dostepny = masz > 0,
+                                      Stan = ($"{s.Cena(s.PartnerHandlu, r)} zł/szt.", true) };
+                w.Opis.Add(($"w magazynie {masz}, ładujesz {s.Ladunek.Wez(r)}", true));
+                k.Decyzje.Add(w);
+            }
+            string zakup = s.ZakupHandlu == null ? "Kup: nic" : $"Kup: {SwiatWolny.NazwaSurowca(s.ZakupHandlu)} {s.Cena(s.PartnerHandlu, s.ZakupHandlu, kupno: true)} zł";
+            k.Decyzje.Add(new Kafelek { Id = "t:wyslij", Nazwa = "Wyślij", Ikona = "targ" });
+            k.Decyzje.Add(new Kafelek { Id = "t:zakup", Nazwa = zakup, Ikona = "targ" });
+            k.Decyzje.Add(new Kafelek { Id = "t:wroc", Nazwa = "Wróć", Ikona = "targ" });
+        }
+
+        private static void KafelkiBadan(SwiatWolny s, KafelkiWolne k)
+        {
+            List<string> projekty = s.ProjektyWPanelu();
+            string aktualny = Badania.Stan(s.Obozowisko).Aktualny;
+            int od = s.StronaBadan * SwiatWolny.ProjektowNaStrone;
+            foreach (string id in projekty.Skip(od).Take(SwiatWolny.ProjektowNaStrone))
+            {
+                Projekt p = Badania.Opis(id);
+                var w = new Kafelek { Id = "n:" + id, Nazwa = p.Nazwa, Ikona = "skryptorium", Wybrany = id == aktualny,
+                                      Stan = ($"{p.Koszt} pkt", true) };
+                foreach (string efekt in SwiatWolny.EfektyWPrzetrwaniu(id))
+                {
+                    w.Opis.Add((efekt, true));
+                }
+                k.Decyzje.Add(w);
+            }
+            if (projekty.Count > SwiatWolny.ProjektowNaStrone)
+            {
+                k.Decyzje.Add(new Kafelek { Id = "n:dalej", Nazwa = $"Dalej ({s.StronaBadan + 1}/{(projekty.Count + SwiatWolny.ProjektowNaStrone - 1) / SwiatWolny.ProjektowNaStrone})", Ikona = "skryptorium" });
+            }
+        }
+
         public static string NazwaBloku(BlokPlanu b)
         {
             return b == BlokPlanu.Praca ? "praca" : b == BlokPlanu.Odpoczynek ? "sen" : b == BlokPlanu.Wolne ? "wolne" : "straż";
@@ -187,6 +266,11 @@ namespace GraSimply.Logika.Wolny
             {
                 k.Dostepny = false;
                 k.Stan = ("od: " + SwiatWolny.Szczeble[szczebel].Nazwa.ToLowerInvariant(), false);
+            }
+            else if (s.BrakujaceBadanie(klucz) != null)
+            {
+                k.Dostepny = false;
+                k.Stan = ("zbadaj", false);
             }
             foreach (KeyValuePair<string, int> p in koszt)
             {

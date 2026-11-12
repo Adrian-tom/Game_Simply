@@ -83,6 +83,10 @@ namespace GraSimply.Logika.Wolny
             { "tawerna", new[] { E("Fundament", 30, "kamien", 25), E("Ściany", 70, "belka", 15), E("Wnętrze", 40, "deska", 20) } },
             { "lecznica", new[] { E("Fundament", 30, "kamien", 20), E("Ściany", 60, "belka", 12), E("Wyposażenie", 30, "ziola", 10, "deska", 10) } },
             { "targ", new[] { E("Plac", 20, "kamien", 15), E("Stragany", 50, "deska", 25), E("Zadaszenie", 30, "wlokno", 15) } },
+            { "skryptorium", new[] { E("Fundament", 30, "kamien", 25), E("Ściany", 50, "belka", 12), E("Pulpity", 30, "deska", 15) } },
+            { "huta", new[] { E("Palenisko", 50, "kamien", 40), E("Komin", 40, "kamien", 20, "ruda", 5), E("Miechy", 20, "belka", 6) } },
+            { "karawanseraj", new[] { E("Fundament", 30, "kamien", 30), E("Stajnie", 60, "belka", 20), E("Dach", 30, "deska", 25) } },
+            { "laboratorium", new[] { E("Fundament", 30, "kamien", 25), E("Ściany", 60, "belka", 12), E("Aparatura", 40, "zelazo", 5, "ziola", 10) } },
         };
 
         public static readonly Przepis[] Przepisy =
@@ -99,13 +103,20 @@ namespace GraSimply.Logika.Wolny
 
         public static readonly string[] Stacje = { "warsztat", "tartak", "kuznia" };
 
+        /// <summary>Zakładka Zakłady: wszystko, co przerabia surowce.</summary>
+        public static readonly string[] ZakladyBudowane = { "warsztat", "tartak", "kuznia", "huta", "laboratorium" };
+
+        /// <summary>Zakładka Osada: budynki dla ludzi, wiedzy i handlu.</summary>
+        public static readonly string[] BudowleOsady = { "farma", "spichlerz", "tawerna", "lecznica", "targ", "skryptorium", "karawanseraj" };
+
         /// <summary>Zakładki trybu budowania; „rzemioslo” pokazuje przepisy zamiast budowli.</summary>
         public static readonly (string Id, string Nazwa, string[] Budowle)[] Kategorie =
         {
             ("oboz", "Obóz", new[] { "spiwor", "ognisko", "namiot", "chata" }),
             ("obrona", "Obrona", new[] { "palisada", "brama", "wieza" }),
-            ("zaklady", "Zakłady", Stacje.Concat(BudynkiMiejskie).ToArray()),
-            ("rzemioslo", "Rzemiosło", new string[0]),
+            ("zaklady", "Zakłady", ZakladyBudowane),
+            ("osada", "Osada", BudowleOsady),
+            ("rzemioslo", "Wyroby", new string[0]),
         };
 
         /// <summary>Włączone w grze: budowa etapami i warsztaty. Bez tego budowle stają od razu, jak dawniej.</summary>
@@ -213,6 +224,10 @@ namespace GraSimply.Logika.Wolny
                 case "tawerna": return "tawerna";
                 case "lecznica": return "lecznica";
                 case "targ": return "targ";
+                case "skryptorium": return "skryptorium";
+                case "huta": return "huta";
+                case "karawanseraj": return "karawanseraj";
+                case "laboratorium": return "laboratorium";
                 case "droga": return "droga";
                 case "dom": return "dom";
                 case "sklad": return "skład";

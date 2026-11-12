@@ -112,6 +112,28 @@ namespace GraSimply.Logika.Wolny
             W("stan", X, Y, Kierunek.X, Kierunek.Y, Godzina, Dzien, Glod, Energia, Hp, Wytrzymalosc, ObozZalozony ? 1 : 0,
               _czasGry, _bylPrzybysz ? 1 : 0, Wybrany, _nastepnaFala, _nastepnyWloczega, _bylaNoc ? 1 : 0, Zabici, _nocPoprzednio ? 1 : 0);
             W("szczebel", Szczebel, SterujeBohaterem ? 1 : 0);
+            W("zloto", Obozowisko.Zloto);
+            StanBadan badania = Badania.Stan(Obozowisko);
+            W("badania", badania.Aktualny ?? "-", badania.Zapas);
+            foreach (string z in badania.Zrobione)
+            {
+                W("zbadane", z);
+            }
+            foreach (KeyValuePair<string, double> p in badania.Postep)
+            {
+                W("postep_badania", p.Key, p.Value);
+            }
+            foreach (KeyValuePair<string, Dictionary<string, double>> m in MnoznikiCen)
+            {
+                foreach (KeyValuePair<string, double> c in m.Value)
+                {
+                    W("cena", m.Key, c.Key, c.Value);
+                }
+            }
+            foreach (Karawana k in Karawany)
+            {
+                W("karawana", k.Cel, k.Dni, k.Zostalo, k.Wartosc, k.Ryzyko, k.Strata, k.PoZasadzce ? 1 : 0, k.Zakup ?? "-");
+            }
             foreach ((int X, int Y) d in Drogi)
             {
                 W("droga", d.X, d.Y);
@@ -244,6 +266,34 @@ namespace GraSimply.Logika.Wolny
                         break;
                     case "droga":
                         s.Drogi.Add((I(c[1]), I(c[2])));
+                        break;
+                    case "zloto":
+                        s.Obozowisko.Zloto = I(c[1]);
+                        break;
+                    case "badania":
+                        Badania.Stan(s.Obozowisko).Aktualny = c[1] == "-" ? null : c[1];
+                        Badania.Stan(s.Obozowisko).Zapas = D(c[2]);
+                        break;
+                    case "zbadane":
+                        Badania.Stan(s.Obozowisko).Zrobione.Add(c[1]);
+                        break;
+                    case "postep_badania":
+                        Badania.Stan(s.Obozowisko).Postep[c[1]] = D(c[2]);
+                        break;
+                    case "cena":
+                        if (!s.MnoznikiCen.TryGetValue(c[1], out Dictionary<string, double> mn))
+                        {
+                            mn = new Dictionary<string, double>();
+                            s.MnoznikiCen[c[1]] = mn;
+                        }
+                        mn[c[2]] = D(c[3]);
+                        break;
+                    case "karawana":
+                        s.Karawany.Add(new Karawana
+                        {
+                            Cel = c[1], Dni = I(c[2]), Zostalo = I(c[3]), Wartosc = I(c[4]), Ryzyko = D(c[5]), Strata = D(c[6]),
+                            PoZasadzce = c[7] == "1", Zakup = c[8] == "-" ? null : c[8],
+                        });
                         break;
                     case "dom":
                         s.Domy[(I(c[1]), I(c[2]))] = new DomMiasta { Mieszkancy = D(c[3]) };

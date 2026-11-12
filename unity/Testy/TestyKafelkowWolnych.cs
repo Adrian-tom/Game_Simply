@@ -215,7 +215,7 @@ namespace GraSimply.Testy
         private static void SprawdzPanel(Pulpit pulpit, List<Napis> napisy, string co)
         {
             Harness.Sprawdz($"{co}: wszystko poza paskiem leży w panelu, środek mapy jest wolny",
-                            pulpit.PrzyciskiWolne.Where(b => !b.Klawisz.StartsWith("a:") && !b.Klawisz.StartsWith("g:otworz")).All(b => b.X >= PulpitWolny.PanelX));
+                            pulpit.PrzyciskiWolne.Where(b => !b.Klawisz.StartsWith("a:") && !b.Klawisz.EndsWith(":otworz")).All(b => b.X >= PulpitWolny.PanelX));
             Harness.Sprawdz($"{co}: tekst nie wychodzi poza ekran",
                             napisy.Where(n => n.Krój == "piksM").All(n => n.X + n.Tekst.Length * 11.5 <= 1282));
         }
@@ -282,7 +282,7 @@ namespace GraSimply.Testy
 
             Klik(s, "a:buduj");
             Zloz(pulpit, scena, s);
-            Harness.Rowne("w trybie pasek, zakładki, budowle i tło panelu", 5 + 4 + 4 + 1, pulpit.PrzyciskiWolne.Count);
+            Harness.Rowne("w trybie pasek, zakładki, budowle i tło panelu", 5 + 5 + 4 + 1, pulpit.PrzyciskiWolne.Count);
             Harness.Sprawdz("kafelek chaty ma swój identyfikator", pulpit.PrzyciskiWolne.Any(b => b.Klawisz == "b:chata"));
             SprawdzUklad(pulpit);
 

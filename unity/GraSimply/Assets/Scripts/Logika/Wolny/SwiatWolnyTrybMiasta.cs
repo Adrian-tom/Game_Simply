@@ -30,8 +30,9 @@ namespace GraSimply.Logika.Wolny
         {
             ("miasto", "Miasto", BudowleMiejskie),
             ("obrona", "Obrona", new[] { "palisada", "brama", "wieza" }),
-            ("zaklady", "Zakłady", Stacje.Concat(BudynkiMiejskie).ToArray()),
-            ("rzemioslo", "Rzemiosło", new string[0]),
+            ("zaklady", "Zakłady", ZakladyBudowane),
+            ("osada", "Osada", BudowleOsady),
+            ("rzemioslo", "Wyroby", new string[0]),
         };
 
         /// <summary>Gracz wrócił na chwilę do bohatera (klawisz H); domyślnie steruje kamerą.</summary>

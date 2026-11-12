@@ -212,6 +212,7 @@ namespace GraSimply.Logika.Wolny
                 case "deska": return "deski";
                 case "lina": return "liny";
                 case "ruda": return "rudy";
+                case "zelazo": return "żelaza";
                 case "spiwor": return "śpiwór";
                 default: return przedmiot;
             }

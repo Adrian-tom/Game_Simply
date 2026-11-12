@@ -40,6 +40,15 @@ namespace GraSimply.Testy
         public static int ZapisStartowy(string plik, int domow)
         {
             SwiatWolny s = Miasto();
+            // Miasto ma już za sobą obóz i miasteczko: stoją budynki, z których korzystają handel i badania.
+            s.Budowle[(-16, -10)] = "skryptorium";
+            s.Budowle[(-18, -10)] = "karawanseraj";
+            s.Budowle[(-20, -10)] = "tartak";
+            foreach (string r in SwiatWolny.CenySurowcow.Keys)
+            {
+                s.Obozowisko.Surowce[r] = 60;
+            }
+            s.PrzeliczMiejsca();
             for (int i = 0; i < domow; i++)
             {
                 int kolumna = i % 20, rzad = i / 20;
@@ -297,7 +306,7 @@ namespace GraSimply.Testy
             s.Aktualizuj(0.02, new Wejscie { Klik = "k:miasto" });
             k = KafelkiWolne.Z(s);
             Harness.Sprawdz("zakładka Miasto ma drogę, dom, skład, wyburzanie", k.Budowle.Select(b => b.Id).SequenceEqual(new[] { "b:droga", "b:dom", "b:sklad", "b:wyburz" }));
-            Harness.Rowne("cztery zakładki", 4, k.Kategorie.Count);
+            Harness.Rowne("pięć zakładek", 5, k.Kategorie.Count);
             Harness.Sprawdz("podpowiedź mówi o wyborze budowli", WidokWolny.Podpowiedz(s).Contains("Wybierz"));
             s.Wycofaj();
             Harness.Sprawdz("podpowiedź kamery", WidokWolny.Podpowiedz(s).Contains("kamera") || WidokWolny.Podpowiedz(s).Contains("Założono"));

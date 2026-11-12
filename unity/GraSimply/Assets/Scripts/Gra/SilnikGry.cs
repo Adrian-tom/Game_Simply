@@ -471,6 +471,8 @@ namespace GraSimply.Gra
             if (Input.GetKeyDown(KeyCode.Z)) { klik = "a:spij"; }
             if (Input.GetKeyDown(KeyCode.G)) { klik = "g:otworz"; }
             if (Input.GetKeyDown(KeyCode.H)) { klik = "a:bohater"; }
+            if (Input.GetKeyDown(KeyCode.M)) { klik = "t:otworz"; }
+            if (Input.GetKeyDown(KeyCode.N)) { klik = "n:otworz"; }
             if (_grafika3D != null && Math.Abs(Input.mouseScrollDelta.y) > 0.01f)
             {
                 _grafika3D.PrzyblizMiasto(Input.mouseScrollDelta.y);

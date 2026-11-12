@@ -65,6 +65,7 @@ namespace GraSimply.Testy
             {
                 SwiatWolny s = Swiat();
                 s.Szczebel = SwiatWolny.Szczeble.Length - 1;
+                Badania.MigrujStaryZapis(s.Obozowisko);     // wszystkie badania zrobione: sprawdzamy samo stawianie
                 foreach (var m in SwiatWolny.KosztCalkowity(klucz))
                 {
                     s.Plecak[m.Key] = m.Value;
@@ -83,7 +84,7 @@ namespace GraSimply.Testy
             Harness.Sprawdz("spichlerz czeka na wioskę", s.PowodBudowy("spichlerz", 1, 1).Contains("wioska"));
             Harness.Sprawdz("targ czeka na miasteczko", s.PowodBudowy("targ", 1, 1).Contains("miasteczko"));
             s.Aktualizuj(0.02, new Wejscie { Klik = "a:buduj" });
-            s.Aktualizuj(0.02, new Wejscie { Klik = "k:zaklady" });
+            s.Aktualizuj(0.02, new Wejscie { Klik = "k:osada" });
             KafelkiWolne k = KafelkiWolne.Z(s);
             Kafelek spichlerz = k.Budowle.Single(b => b.Id == "b:spichlerz");
             Harness.Sprawdz("zamknięty kafelek mówi, od kiedy", !spichlerz.Dostepny && spichlerz.Stan.Value.Tekst == "od: wioska");

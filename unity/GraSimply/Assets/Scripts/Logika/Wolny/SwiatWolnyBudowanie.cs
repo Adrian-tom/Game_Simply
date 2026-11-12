@@ -17,7 +17,7 @@ namespace GraSimply.Logika.Wolny
         public const double ZasiegBudowy = 6.0;
 
         /// <summary>Kolejność budowli w rzędzie kafelków.</summary>
-        public static readonly string[] Budowlane = { "spiwor", "ognisko", "namiot", "chata", "palisada", "brama", "wieza", "warsztat", "tartak", "kuznia", "farma", "spichlerz", "tawerna", "lecznica", "targ" };
+        public static readonly string[] Budowlane = { "spiwor", "ognisko", "namiot", "chata", "palisada", "brama", "wieza", "warsztat", "tartak", "kuznia", "farma", "spichlerz", "tawerna", "lecznica", "targ", "skryptorium", "huta", "karawanseraj", "laboratorium" };
 
         public bool TrybBudowy;
 
@@ -44,6 +44,10 @@ namespace GraSimply.Logika.Wolny
             if (WymaganySzczebel(klucz) > Szczebel)
             {
                 return $"Najpierw rozwiń osadę: {Szczeble[WymaganySzczebel(klucz)].Nazwa.ToLowerInvariant()}.";
+            }
+            if (BrakujaceBadanie(klucz) != null)
+            {
+                return $"Najpierw zbadaj: {BrakujaceBadanie(klucz)}.";
             }
             double dx = x + 0.5 - X, dy = y + 0.5 - Y;
             if (!KameraMiejska && dx * dx + dy * dy > ZasiegBudowy * ZasiegBudowy)
@@ -101,6 +105,8 @@ namespace GraSimply.Logika.Wolny
                 TrybBudowy = false;
                 PanelOtwarty = false;
                 GoscOtwarty = false;
+                HandelOtwarty = false;
+                BadaniaOtwarte = false;
                 return true;
             }
             return false;
@@ -135,6 +141,16 @@ namespace GraSimply.Logika.Wolny
             if (id.StartsWith("g:") || id.StartsWith("h:") || id.StartsWith("x:"))
             {
                 KliknijLudzie(id);
+                return;
+            }
+            if (id.StartsWith("t:"))
+            {
+                KliknijHandel(id);
+                return;
+            }
+            if (id.StartsWith("n:"))
+            {
+                KliknijBadania(id);
                 return;
             }
             if (id.StartsWith("k:"))
@@ -174,6 +190,13 @@ namespace GraSimply.Logika.Wolny
             }
             else if (id == "a:osada")
             {
+                bool inny = HandelOtwarty || BadaniaOtwarte;
+                HandelOtwarty = false;
+                BadaniaOtwarte = false;
+                if (inny)
+                {
+                    PanelOtwarty = false;
+                }
                 GoscOtwarty = false;
                 PanelOtwarty = !PanelOtwarty;
                 TrybBudowy = false;

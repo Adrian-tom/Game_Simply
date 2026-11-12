@@ -38,6 +38,37 @@ namespace GraSimply.Grafika.Wolny
                     c.Elipsa(Materialy.Kosc[7], cx - 8, cy - 8, 16, 16);
                     c.Elipsa(Materialy.Pyl[0], cx - 3, cy - 10, 14, 14);
                     break;
+                case "skryptorium":
+                case "badacz":
+                    c.Wypelnij(new Barwa(236, 220, 176), cx - 8, cy - 9, 16, 18);
+                    c.Wypelnij(Materialy.Deski[6], cx - 8, cy - 9, 16, 2);
+                    c.Wypelnij(Materialy.Deski[6], cx - 8, cy + 7, 16, 2);
+                    c.Odcinek(Materialy.Kamien[2], cx - 5, cy - 3, cx + 5, cy - 3);
+                    c.Odcinek(Materialy.Kamien[2], cx - 5, cy + 1, cx + 5, cy + 1);
+                    break;
+                case "huta":
+                case "hutnik":
+                case "zelazo":
+                    c.Wypelnij(Materialy.Kamien[2], cx - 8, cy - 2, 16, 11);
+                    c.Wypelnij(Materialy.Kamien[4], cx - 3, cy - 10, 6, 9);
+                    c.Wypelnij(new Barwa(255, 140, 40), cx - 4, cy + 2, 8, 4);
+                    break;
+                case "karawanseraj":
+                    c.Wypelnij(Materialy.Deski[3], cx - 10, cy - 4, 20, 9);
+                    c.Elipsa(Materialy.Kamien[2], cx - 9, cy + 3, 6, 6);
+                    c.Elipsa(Materialy.Kamien[2], cx + 3, cy + 3, 6, 6);
+                    c.Wypelnij(new Barwa(236, 220, 176), cx - 8, cy - 9, 16, 5);
+                    break;
+                case "laboratorium":
+                    c.Elipsa(new Barwa(120, 200, 140), cx - 7, cy - 2, 14, 12);
+                    c.Wypelnij(Materialy.Kosc[7], cx - 2, cy - 10, 4, 9);
+                    break;
+                case "tracz":
+                case "deski":
+                    c.Wypelnij(Materialy.Deski[3], cx - 10, cy - 6, 20, 4);
+                    c.Wypelnij(Materialy.Deski[6], cx - 10, cy - 1, 20, 4);
+                    c.Wypelnij(Materialy.Deski[3], cx - 10, cy + 4, 20, 4);
+                    break;
                 case "droga":
                     c.Wypelnij(Materialy.Kamien[2], cx - 7, cy - 11, 14, 22);
                     c.Wypelnij(Materialy.Kamien[5], cx - 1, cy - 9, 2, 5);

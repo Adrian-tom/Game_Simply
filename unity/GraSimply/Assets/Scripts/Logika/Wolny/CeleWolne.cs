@@ -123,7 +123,7 @@ namespace GraSimply.Logika.Wolny
             }
             if (!s.Budowle.ContainsValue("farma"))
             {
-                return Cel("farma", 12, "zbuduj farmę: B, zakładka Zakłady");
+                return Cel("farma", 12, "zbuduj farmę: B, zakładka Osada");
             }
             if (s.Obozowisko.Osadnicy.Count > 0 && s.Obozowisko.Osadnicy.All(o => o.Zajecie != "rolnik"))
             {
@@ -163,7 +163,7 @@ namespace GraSimply.Logika.Wolny
                 return null;
             }
             string nazwa = klucz == "tawerna" ? "tawernę" : SwiatWolny.NazwaBudowli(klucz);
-            return Cel(klucz, numer, $"zbuduj {nazwa}: B, zakładka Zakłady");
+            return Cel(klucz, numer, $"zbuduj {nazwa}: B, zakładka Osada");
         }
 
         /// <summary>Droga na szczebel: najpierw miejsca do spania, bo bez nich przybysze idą dalej.</summary>

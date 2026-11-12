@@ -241,14 +241,14 @@ namespace GraSimply.Grafika
             {
                 foreach (Logika.Wolny.Kafelek o in k.Osadnicy)
                 {
-                    Tlo(o, LewaPanelu, y, SzerPanelu, 48);
-                    TekstMaly(o.Nazwa, LewaPanelu + 8, y + 3, Nad(LewaPanelu, y, SzerPanelu, 48) ? Jasny : Styl.Aktywny.Tekst);
+                    Tlo(o, LewaPanelu, y, SzerPanelu, 44);
+                    TekstMaly(o.Nazwa, LewaPanelu + 8, y + 1, Nad(LewaPanelu, y, SzerPanelu, 44) ? Jasny : Styl.Aktywny.Tekst);
                     if (o.Opis.Count > 0)
                     {
-                        TekstMaly(o.Opis[0].Tekst, LewaPanelu + 8, y + 24, o.Opis[0].Ok ? Styl.Aktywny.Tekst : Brak);
+                        TekstMaly(o.Opis[0].Tekst, LewaPanelu + 8, y + 21, o.Opis[0].Ok ? Styl.Aktywny.Tekst : Brak);
                     }
-                    Dodaj(o.Id, LewaPanelu, y, SzerPanelu, 48);
-                    y += 50;
+                    Dodaj(o.Id, LewaPanelu, y, SzerPanelu, 44);
+                    y += 46;
                 }
             }
             int pomin = 1 + (k != null ? k.Osadnicy.Count : 0);
@@ -273,12 +273,12 @@ namespace GraSimply.Grafika
                 {
                     Logika.Wolny.Kafelek b = k.Plan[i];
                     int x = LewaPanelu + i * (w + Odstep);
-                    Tlo(b, x, y, w, 54);
-                    TekstMaly(b.Nazwa, x + (w - Szer(b.Nazwa, true)) / 2, y + 4, Styl.Aktywny.Tekst);
-                    TekstMaly(b.Opis[0].Tekst, x + (w - Szer(b.Opis[0].Tekst, true)) / 2, y + 27, Styl.Aktywny.Wyrozniony);
-                    Dodaj(b.Id, x, y, w, 54);
+                    Tlo(b, x, y, w, 48);
+                    TekstMaly(b.Nazwa, x + (w - Szer(b.Nazwa, true)) / 2, y + 2, Styl.Aktywny.Tekst);
+                    TekstMaly(b.Opis[0].Tekst, x + (w - Szer(b.Opis[0].Tekst, true)) / 2, y + 23, Styl.Aktywny.Wyrozniony);
+                    Dodaj(b.Id, x, y, w, 48);
                 }
-                y += 54 + Odstep;
+                y += 48 + Odstep;
             }
             y = Decyzje(k.Decyzje, y);
             for (int i = 0; i < k.Zajecia.Count; i++)
@@ -286,11 +286,11 @@ namespace GraSimply.Grafika
                 Logika.Wolny.Kafelek z = k.Zajecia[i];
                 int w = (SzerPanelu - Odstep) / 2;
                 int x = LewaPanelu + i % 2 * (w + Odstep);
-                int zy = y + i / 2 * 34;
-                Tlo(z, x, zy, w, 31);
-                IkonyWolneMale(z.Ikona, x + 16, zy + 15);
-                TekstMaly(z.Nazwa, x + 34, zy + 4, Nad(x, zy, w, 31) ? Jasny : Styl.Aktywny.Tekst);
-                Dodaj(z.Id, x, zy, w, 31);
+                int zy = y + i / 2 * 30;
+                Tlo(z, x, zy, w, 28);
+                IkonyWolneMale(z.Ikona, x + 16, zy + 14);
+                TekstMaly(z.Nazwa, x + 34, zy + 3, Nad(x, zy, w, 28) ? Jasny : Styl.Aktywny.Tekst);
+                Dodaj(z.Id, x, zy, w, 28);
             }
         }
 
@@ -338,17 +338,19 @@ namespace GraSimply.Grafika
         private string RzadPaska(List<Logika.Wolny.Kafelek> rzad, int y)
         {
             string nad = null;
+            // Więcej kafelków niż miejsca do panelu: zwężają się, zamiast wchodzić pod niego.
+            int szer = Math.Min(SzerKafla, (PanelX - 8 - LewaPaska - Odstep * (rzad.Count - 1)) / Math.Max(1, rzad.Count));
             for (int i = 0; i < rzad.Count; i++)
             {
                 Logika.Wolny.Kafelek k = rzad[i];
-                int x = LewaPaska + i * (SzerKafla + Odstep);
-                Tlo(k, x, y, SzerKafla, WysKafla);
-                Ikona(k.Ikona, x + SzerKafla / 2, y + 22);
+                int x = LewaPaska + i * (szer + Odstep);
+                Tlo(k, x, y, szer, WysKafla);
+                Ikona(k.Ikona, x + szer / 2, y + 22);
                 string dopisek = k.Opis.Count > 0 ? k.Opis[0].Tekst : "";
                 Barwa kolor = !k.Dostepny ? Styl.Aktywny.Przygaszony : Styl.Aktywny.Wyrozniony;
-                TekstMaly(dopisek, x + (SzerKafla - Szer(dopisek, true)) / 2, y + 41, kolor);
-                Dodaj(k.Id, x, y, SzerKafla, WysKafla);
-                if (Nad(x, y, SzerKafla, WysKafla))
+                TekstMaly(dopisek, x + (szer - Szer(dopisek, true)) / 2, y + 41, kolor);
+                Dodaj(k.Id, x, y, szer, WysKafla);
+                if (Nad(x, y, szer, WysKafla))
                 {
                     nad = $"{k.Nazwa} {dopisek}";
                 }

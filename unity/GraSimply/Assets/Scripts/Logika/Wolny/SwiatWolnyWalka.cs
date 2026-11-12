@@ -887,6 +887,10 @@ namespace GraSimply.Logika.Wolny
                 case "warsztat":
                 case "tartak":
                 case "kuznia":
+                case "huta":
+                case "skryptorium":
+                case "karawanseraj":
+                case "laboratorium":
                 case "spichlerz":
                 case "tawerna": return 130;
                 case "lecznica": return 110;

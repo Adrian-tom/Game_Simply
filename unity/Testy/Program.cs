@@ -77,6 +77,7 @@ namespace GraSimply.Testy
             TestyCelow.Uruchom();
             TestyMiasta.Uruchom();
             TestyTrybuMiasta.Uruchom();
+            TestyGospodarki.Uruchom();
             TestyKonsoli.Uruchom();
             TestyEksploracji.Uruchom();
             TestyInterfejsu.Uruchom();

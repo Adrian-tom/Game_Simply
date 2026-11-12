@@ -140,7 +140,11 @@ namespace GraSimply.Grafika.Trojwymiar
                 case "farma": return new WpisModelu("Budynki/building_windmill_blue", 2.3f);
                 case "spichlerz": return new WpisModelu("Budynki/building_home_A_blue", 1.9f);
                 case "tawerna": return new WpisModelu("Budynki/building_tavern_blue", 2.0f);
-                case "lecznica": return new WpisModelu("Budynki/building_church_blue", 2.1f);
+                case "lecznica": return new WpisModelu("Budynki/building_well_blue", 1.5f);
+                case "skryptorium": return new WpisModelu("Budynki/building_church_blue", 2.3f);
+                case "huta": return new WpisModelu("Budynki/building_mine_blue", 2.0f);
+                case "karawanseraj": return new WpisModelu("Budynki/building_market_blue", 2.0f);
+                case "laboratorium": return new WpisModelu("Budynki/building_tower_B_blue", 2.4f);
                 case "targ": return new WpisModelu("Budynki/building_market_blue", 1.9f);
                 default: throw new ArgumentException("Nieznana budowla: " + klucz);
             }
@@ -383,7 +387,7 @@ namespace GraSimply.Grafika.Trojwymiar
             lista.AddRange(Suche);
             lista.AddRange(Trawy);
             lista.Add(DlaObiektu(Obiekt.Sciana, 0, 0).Value.Sciezka);
-            foreach (string k in new[] { "spiwor", "ognisko", "namiot", "palisada", "brama", "wieza", "warsztat", "tartak", "kuznia", "farma", "spichlerz", "tawerna", "lecznica", "targ", "dom", "sklad" })
+            foreach (string k in new[] { "spiwor", "ognisko", "namiot", "palisada", "brama", "wieza", "warsztat", "tartak", "kuznia", "farma", "spichlerz", "tawerna", "lecznica", "targ", "dom", "sklad", "skryptorium", "huta", "karawanseraj", "laboratorium" })
             {
                 lista.Add(DlaBudowli(k).Sciezka);
             }

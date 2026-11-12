@@ -32,12 +32,16 @@ namespace GraSimply.Logika.Wolny
         };
 
         /// <summary>Budynki liczone jak w grze fabularnej: każdy na mapie to jeden poziom.</summary>
-        public static readonly string[] BudynkiMiejskie = { "farma", "spichlerz", "tawerna", "lecznica", "targ" };
+        public static readonly string[] BudynkiMiejskie =
+        {
+            "farma", "spichlerz", "tawerna", "lecznica", "targ", "skryptorium", "karawanseraj", "tartak", "huta", "laboratorium",
+        };
 
         /// <summary>Zawody z budynków: pokazują się w panelu dopiero, gdy budynek stoi.</summary>
         public static readonly (string Zajecie, string Budynek)[] ZajeciaZBudynkow =
         {
             ("rolnik", "farma"), ("uzdrowiciel", "lecznica"), ("handlarz", "targ"),
+            ("tracz", "tartak"), ("hutnik", "huta"), ("badacz", "skryptorium"),
         };
 
         /// <summary>Numer szczebla z <see cref="Szczeble"/>; trafia do zapisu.</summary>
@@ -51,9 +55,13 @@ namespace GraSimply.Logika.Wolny
             switch (klucz)
             {
                 case "spichlerz":
-                case "tawerna": return 1;
+                case "tawerna":
+                case "skryptorium": return 1;
                 case "lecznica":
-                case "targ": return 2;
+                case "targ":
+                case "huta":
+                case "karawanseraj": return 2;
+                case "laboratorium": return 3;
                 case "droga":
                 case "dom":
                 case "sklad":

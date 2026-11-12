@@ -19,7 +19,7 @@ namespace GraSimply.Logika.Wolny
                 Imie = "Wędrowiec",
                 Klasa = "Przetrwanie",
                 Poziom = s.Dzien,
-                Zloto = 0,
+                Zloto = s.Obozowisko.Zloto,
                 Hp = (int)System.Math.Round(s.Hp),
                 MaxHp = 100,
                 Mana = (int)System.Math.Round(s.Energia),
@@ -78,6 +78,14 @@ namespace GraSimply.Logika.Wolny
             {
                 return null;
             }
+            if (s.HandelOtwarty)
+            {
+                return PanelHandlu(s);
+            }
+            if (s.BadaniaOtwarte)
+            {
+                return PanelBadan(s);
+            }
             if (s.GoscOtwarty && s.Gosc != null)
             {
                 Przybysz g = s.Gosc;
@@ -118,6 +126,50 @@ namespace GraSimply.Logika.Wolny
                 int bezDrogi = s.Domy.Keys.Count(d => !s.DomPodlaczony(d));
                 linie.Add(ostatni ? $"Mieszkańcy: {s.Mieszkancy}. Domy: {s.Domy.Count}, bez drogi do składu: {bezDrogi}."
                                   : $"Szczebel: {s.NazwaSzczebla}. Na {SwiatWolny.Szczeble[s.Szczebel + 1].Nazwa.ToLowerInvariant()}: {string.Join(", ", s.BrakiSzczebla())}.");
+            }
+            return linie;
+        }
+
+        private static List<string> PanelHandlu(SwiatWolny s)
+        {
+            var linie = new List<string>
+            {
+                "HANDEL",
+                $"Wozy w drodze: {s.Karawany.Count}/{s.WozyKarawanseraju}. Złoto: {s.Obozowisko.Zloto}.",
+            };
+            foreach (Karawana k in s.Karawany)
+            {
+                linie.Add($"Karawana do: {SwiatWolny.Partner(k.Cel).Nazwa}, wraca za {k.Zostalo} dni ({k.Wartosc} zł).");
+            }
+            if (s.PartnerHandlu == null)
+            {
+                linie.Add("Wybierz osadę, do której pojedzie karawana.");
+                return linie;
+            }
+            PartnerHandlowy p = SwiatWolny.Partner(s.PartnerHandlu);
+            linie.Add($"Do: {p.Nazwa}, {p.Odleglosc * 2 + 1} dni w obie strony, ryzyko {SwiatWolny.Ryzyko(p.Odleglosc)}%.");
+            linie.Add($"Ładunek {s.Ladunek.Values.Sum()}/{s.Ladownosc}, wartość {s.WartoscLadunku} zł. Klik w towar dokłada {SwiatWolny.PorcjaLadunku}.");
+            return linie;
+        }
+
+        private static List<string> PanelBadan(SwiatWolny s)
+        {
+            Gracz g = s.Obozowisko;
+            StanBadan b = Badania.Stan(g);
+            var linie = new List<string>
+            {
+                "BADANIA",
+                $"Epoka {Badania.Era(g)}: {Badania.Ery[Badania.Era(g)]}.",
+                $"Badacze: {Badania.Badacze(g).Count}, punktów dziennie: {Liczby.Format(Badania.PunktyDzienne(g), 1)}.",
+            };
+            if (!string.IsNullOrEmpty(b.Aktualny))
+            {
+                int? dni = Badania.DniDoKonca(g);
+                linie.Add($"Teraz: {Badania.Opis(b.Aktualny).Nazwa}, {(int)(Badania.Postep(g, b.Aktualny) * 100)}%" + (dni.HasValue ? $", jeszcze {dni} dni." : ", stoi: brak badaczy."));
+            }
+            else
+            {
+                linie.Add("Wybierz projekt. Badacz to zawód w panelu osady (Tab).");
             }
             return linie;
         }
@@ -170,6 +222,14 @@ namespace GraSimply.Logika.Wolny
             if (s.Spi)
             {
                 return "Śpisz… dowolny ruch cię obudzi";
+            }
+            if (s.PanelOtwarty && s.HandelOtwarty)
+            {
+                return s.PartnerHandlu == null ? "Wybierz osadę · M zamknij" : "Klik w towar dokłada ładunek · M zamknij";
+            }
+            if (s.PanelOtwarty && s.BadaniaOtwarte)
+            {
+                return "Klik wybiera projekt · N zamknij";
             }
             if (s.PanelOtwarty)
             {

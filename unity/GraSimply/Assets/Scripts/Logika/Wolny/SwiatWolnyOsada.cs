@@ -72,6 +72,7 @@ namespace GraSimply.Logika.Wolny
         private static readonly Dictionary<string, string> DoMagazynu = new Dictionary<string, string>
         {
             { "drewno", "drewno" }, { "kamien", "kamien" }, { "ziola", "ziola" }, { "jagody", "zywnosc" }, { "ruda", "ruda" },
+            { "deska", "deski" }, { "zelazo", "zelazo" },
         };
 
         public Gracz Obozowisko { get; private set; }
@@ -169,7 +170,7 @@ namespace GraSimply.Logika.Wolny
         }
 
         /// <summary>Miejsca do spania osady wynikają z tego, co stoi na mapie.</summary>
-        private void PrzeliczMiejsca()
+        internal void PrzeliczMiejsca()
         {
             Obozowisko.Chaty = MiejscaNamiotu * Budowle.Values.Count(b => b == "namiot")
                          + MiejscaChaty * Budowle.Values.Count(b => b == "chata");
@@ -186,8 +187,11 @@ namespace GraSimply.Logika.Wolny
                 return;
             }
             Obozowisko.Czas = Dzien - 1;
-            // Utrzymanie budynków wejdzie razem z pełną ekonomią: złoto zbiera się na razie tylko na awans.
-            Obozowisko.Zloto += Oboz.UtrzymanieDzienne(Obozowisko);
+            // Obóz jeszcze nie płaci za budynki; od wioski utrzymanie idzie w złocie, a jego brak obniża morale.
+            if (Szczebel < 1)
+            {
+                Obozowisko.Zloto += Oboz.UtrzymanieDzienne(Obozowisko);
+            }
             List<(Osadnik O, string Zajecie)> zdjeci = WalkaWlaczona ? WylaczNieobecnych() : null;
             (List<string> kronika, List<string> pilne) = Osada.DzienOsady(Obozowisko, _rng);
             if (zdjeci != null)
@@ -201,6 +205,7 @@ namespace GraSimply.Logika.Wolny
             {
                 Pisz(w);
             }
+            DobaHandlu();
             if (WalkaWlaczona)
             {
                 DobaLudzi();

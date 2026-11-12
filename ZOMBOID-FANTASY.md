@@ -173,6 +173,15 @@ Ograniczenie: bot nie stawia zamkniętego pierścienia palisady ani wież, więc
 
 **Wprowadzony wariant 1:** budżet fali to 3 + osadnicy + budowle/3 + 2 × szczebel, a fale idą co 3 godziny gry. Dni decydują już tylko o typach szkieletów. Różnice między wariantami 1, 2 i 3 mieszczą się w szumie przy 20 światach, a bot nie stawia zamkniętej palisady ani wież, więc wynik jest zaniżony. Miasteczka nie osiągnął żaden bot w żadnym wariancie.
 
+## Faza 10: gospodarka miasta z gry fabularnej (zrobione)
+
+- **Nowe budynki:** skryptorium (od wioski), huta i karawanseraj (od miasteczka, po badaniu), laboratorium (od miasta, po badaniu). Budowa ma nową zakładkę Osada, a dawna zakładka Rzemiosło nazywa się teraz Wyroby.
+- **Produkcja:** tracz robi deski w tartaku, hutnik wytapia żelazo z rudy i drewna. Deski i żelazo z magazynu liczą się do budowy i zleceń.
+- **Badania (N):** te same 27 projektów co w Nowej grze. Badacz w skryptorium zbiera punkty, a projekt wybiera się w panelu. Opis pokazuje tylko to, co działa w przetrwaniu: premie do zawodów, epoki i budowle z badań. Poziom skryptorium to liczba skryptoriów, więc epoka II wymaga dwóch.
+- **Handel (M):** trzy osady handlowe z własnymi cenami, które co dzień dryfują, a żywność drożeje zimą. Karawana jedzie 3–7 dób, może wpaść w zasadzkę i wraca ze złotem albo z zamówionym towarem. Jeden karawanseraj to jeden wóz.
+- **Utrzymanie:** od wioski budynki kosztują złoto dziennie, a jego brak obniża morale. Obóz nie płaci. Złoto widać na pasku stanu.
+- **Uproszczenia:** bez eskorty karawan i bez miast odkrywanych na mapie. Sklep i stajnie zostają w paczce „świat i przygoda”, bo działają dopiero z wyprawami bohatera.
+
 ## Co dalej (jeszcze niezrobione)
 0. Tryb miasta po szczeblu Miasto: M0 i M1 gotowe, dalej M2 (wózki, pierwszy łańcuch). Plan w `KONCEPT-TRYB-MIASTA.md`.
 1. Kolejne budynki produkcyjne (pola, skryptorium z badaniami).

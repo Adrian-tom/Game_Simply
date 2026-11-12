@@ -87,6 +87,8 @@ namespace GraSimply.Logika.Wolny
                 {
                     GoscOtwarty = !GoscOtwarty;
                     PanelOtwarty = GoscOtwarty;
+                    HandelOtwarty = false;
+                    BadaniaOtwarte = false;
                     TrybBudowy = false;
                     WybranaBudowla = null;
                 }
