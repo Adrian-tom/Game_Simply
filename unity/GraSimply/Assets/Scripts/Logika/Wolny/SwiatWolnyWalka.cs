@@ -8,7 +8,7 @@ namespace GraSimply.Logika.Wolny
 
     public enum StanWroga { Stoi, Idzie, Zamach, Odpoczynek, Ogluszony, Martwy }
 
-    public enum AkcjaBohatera { Brak, Cios, Ciezki, Unik, Zachwianie, Wir, Szarza, Okrzyk }
+    public enum AkcjaBohatera { Brak, Cios, Ciezki, Unik, Zachwianie, Wir, Szarza, Okrzyk, Zaklecie, Rzut, Sztych }
 
     /// <summary>Szkielet w świecie. Zamach trwa widocznie długo: to czas gracza na unik albo parowanie.</summary>
     public sealed class Wrog
@@ -19,6 +19,9 @@ namespace GraSimply.Logika.Wolny
         public double Timer;
         public double KierX = 1, KierY;
         public bool Nocny;
+
+        /// <summary>Sekundy do końca efektów klas: pnącza (stoi), zasłona dymna (traci cel), klątwa (obrywa więcej).</summary>
+        public double Unieruchomiony, TraciCel, Klatwa;
 
         /// <summary>Rośnie z każdym nowym zamachem: po tym warstwa rysująca poznaje, że ma zacząć animację od nowa.</summary>
         public int Zamachy;
@@ -35,6 +38,9 @@ namespace GraSimply.Logika.Wolny
     public sealed class Pocisk
     {
         public double X, Y, VX, VY, Zycie, Obrazenia;
+
+        /// <summary>Pocisk bohatera (kula ognia, noże): rani wrogów, nie bohatera.</summary>
+        public bool Bohatera;
     }
 
     /// <summary>Plecak zostawiony po śmierci; leży na ziemi, aż gracz po niego wróci.</summary>
@@ -150,6 +156,7 @@ namespace GraSimply.Logika.Wolny
                 Odnowienie[k] = Math.Max(0, Odnowienie[k] - dt);
             }
 
+            KrokKlas(dt);
             Zagrozenia();
             double mnoznik = Spi ? 0.0 : RuchyBohatera(dt, w);
             KrokObrony(dt);
@@ -221,7 +228,7 @@ namespace GraSimply.Logika.Wolny
             }
             if (_zaWytchnienie <= 0)
             {
-                Wytrzymalosc = Math.Min(MaxWytrzymalosc, Wytrzymalosc + dt * 34.0);
+                Wytrzymalosc = Math.Min(MaxWytrzymalosc, Wytrzymalosc + dt * 34.0 * MnoznikOddechuKlasy());
             }
             return 1.0;
         }
@@ -396,9 +403,13 @@ namespace GraSimply.Logika.Wolny
                     Zacznij(AkcjaBohatera.Szarza, 0.3);
                     _nietykalny = Math.Max(_nietykalny, 0.35);
                 }
-                else
+                else if (id == "okrzyk")
                 {
                     Zacznij(AkcjaBohatera.Okrzyk, 0.6);
+                }
+                else
+                {
+                    UzyjSpecjalaKlasy(id);
                 }
             }
         }
@@ -692,6 +703,10 @@ namespace GraSimply.Logika.Wolny
 
         private void Przesun(Wrog g, double dx, double dy)
         {
+            if (g.Unieruchomiony > 0)
+            {
+                return;
+            }
             if (WolneDlaWroga(g.X + dx, g.Y))
             {
                 g.X += dx;
@@ -784,6 +799,10 @@ namespace GraSimply.Logika.Wolny
                     return;
             }
 
+            if (g.TraciCel > 0)
+            {
+                return;
+            }
             g.DoCelu -= dt;
             if (g.DoCelu <= 0)
             {
@@ -947,6 +966,19 @@ namespace GraSimply.Logika.Wolny
                 p.X += p.VX * dt;
                 p.Y += p.VY * dt;
                 p.Zycie -= dt;
+                if (p.Bohatera)
+                {
+                    Wrog cel = Wrogowie.FirstOrDefault(g => g.Stan != StanWroga.Martwy && Dystans(g.X, g.Y, p.X, p.Y) < 0.6);
+                    if (cel != null)
+                    {
+                        ZadajWrogowi(cel, p.Obrazenia, true);
+                    }
+                    if (cel != null || p.Zycie <= 0 || Zajety((int)Math.Floor(p.X), (int)Math.Floor(p.Y)))
+                    {
+                        Pociski.RemoveAt(i);
+                    }
+                    continue;
+                }
                 bool trafil = Dystans(p.X, p.Y, X, Y) < 0.5 && !Nietykalny;
                 if (trafil)
                 {

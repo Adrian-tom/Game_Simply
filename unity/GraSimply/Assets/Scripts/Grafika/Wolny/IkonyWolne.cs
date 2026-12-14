@@ -200,6 +200,71 @@ namespace GraSimply.Grafika.Wolny
                     c.Elipsa(Materialy.Kosc[7], cx - 9, cy - 9, 18, 18, 1);
                     c.Elipsa(Materialy.Kosc[6], cx - 13, cy - 13, 26, 26, 1);
                     break;
+                case "furia":
+                    c.Elipsa(Materialy.SukmanaCzerwona[5], cx - 9, cy - 9, 18, 18);
+                    c.Odcinek(Materialy.Kosc[7], cx - 6, cy - 9, cx, cy + 8);
+                    c.Odcinek(Materialy.Kosc[7], cx + 6, cy - 9, cx, cy + 8);
+                    break;
+                case "kula_ognia":
+                    c.Elipsa(new Barwa(255, 120, 30), cx - 8, cy - 8, 16, 16);
+                    c.Elipsa(new Barwa(255, 220, 90), cx - 4, cy - 4, 8, 8);
+                    break;
+                case "fala_mrozu":
+                    c.Elipsa(new Barwa(150, 210, 255), cx - 11, cy - 11, 22, 22, 2);
+                    c.Odcinek(new Barwa(150, 210, 255), cx - 9, cy, cx + 9, cy);
+                    c.Odcinek(new Barwa(150, 210, 255), cx, cy - 9, cx, cy + 9);
+                    break;
+                case "mignienie":
+                    c.Elipsa(new Barwa(190, 150, 255), cx - 10, cy - 4, 6, 8);
+                    c.Elipsa(new Barwa(190, 150, 255), cx + 4, cy - 4, 6, 8, 1);
+                    c.Odcinek(Materialy.Kosc[7], cx - 3, cy, cx + 3, cy);
+                    break;
+                case "cios_w_plecy":
+                    c.Odcinek(Materialy.Kosc[7], cx - 8, cy + 8, cx + 8, cy - 8);
+                    c.Wypelnij(Materialy.SukmanaCzerwona[5], cx - 9, cy + 6, 4, 4);
+                    break;
+                case "zaslona_dymna":
+                    c.Elipsa(Materialy.Kamien[4], cx - 10, cy - 2, 12, 12);
+                    c.Elipsa(Materialy.Kamien[2], cx - 3, cy - 9, 14, 14);
+                    c.Elipsa(Materialy.Kamien[4], cx + 2, cy + 1, 9, 9);
+                    break;
+                case "grad_nozy":
+                    foreach (int ox in new[] { -8, 0, 8 })
+                    {
+                        c.Odcinek(Materialy.Kosc[7], cx + ox / 2, cy + 8, cx + ox, cy - 8);
+                    }
+                    break;
+                case "pnacza":
+                    c.Odcinek(Materialy.Listowie[3], cx - 8, cy + 9, cx - 3, cy - 9);
+                    c.Odcinek(Materialy.Listowie[3], cx, cy + 9, cx + 3, cy - 9);
+                    c.Odcinek(Materialy.Listowie[3], cx + 8, cy + 9, cx + 6, cy - 9);
+                    c.Odcinek(Materialy.Listowie[6], cx - 8, cy, cx + 8, cy - 2);
+                    break;
+                case "leczenie":
+                    c.Wypelnij(Materialy.Listowie[4], cx - 2, cy - 9, 4, 18);
+                    c.Wypelnij(Materialy.Listowie[4], cx - 9, cy - 2, 18, 4);
+                    break;
+                case "wilcza_szarza":
+                    foreach (int ox in new[] { -10, -3, 4 })
+                    {
+                        c.Odcinek(Materialy.Listowie[6], cx + ox, cy - 7, cx + ox + 6, cy);
+                        c.Odcinek(Materialy.Listowie[6], cx + ox + 6, cy, cx + ox, cy + 7);
+                    }
+                    break;
+                case "wyssanie":
+                    c.Elipsa(Materialy.SukmanaCzerwona[5], cx - 6, cy - 6, 12, 12);
+                    c.Odcinek(Materialy.Kosc[7], cx - 11, cy - 11, cx - 4, cy - 4);
+                    c.Odcinek(Materialy.Kosc[7], cx + 11, cy - 11, cx + 4, cy - 4);
+                    break;
+                case "klatwa":
+                    c.Elipsa(new Barwa(150, 60, 190), cx - 10, cy - 10, 20, 20, 2);
+                    c.Elipsa(new Barwa(150, 60, 190), cx - 3, cy - 3, 6, 6);
+                    break;
+                case "koscany_pancerz":
+                    c.Wypelnij(Materialy.Kosc[7], cx - 8, cy - 8, 16, 14);
+                    c.Wypelnij(Materialy.Kamien[4], cx - 6, cy - 5, 12, 2);
+                    c.Wypelnij(Materialy.Kamien[4], cx - 6, cy - 1, 12, 2);
+                    break;
                 case "spiwor":
                     c.Wypelnij(Materialy.SukmanaCzerwona[3], cx - 11, cy - 4, 22, 9);
                     c.Wypelnij(Materialy.SukmanaCzerwona[5], cx - 10, cy - 4, 20, 3);
