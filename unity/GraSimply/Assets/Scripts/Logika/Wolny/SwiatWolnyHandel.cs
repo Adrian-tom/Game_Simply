@@ -104,7 +104,7 @@ namespace GraSimply.Logika.Wolny
             {
                 w *= 1.25;
             }
-            w *= MnoznikCenHandlu(kupno);
+            w *= MnoznikCenHandlu(kupno) * MnoznikCenKupca(kupno);
             return Math.Max(1, (int)Math.Round(w));
         }
 
@@ -253,6 +253,7 @@ namespace GraSimply.Logika.Wolny
             }
             Obozowisko.Zloto += zysk;
             Pisz(wiesc);
+            ZdarzenieCechy("karawany");
         }
 
         public static string NazwaSurowca(string klucz)

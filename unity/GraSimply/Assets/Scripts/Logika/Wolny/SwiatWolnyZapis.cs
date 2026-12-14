@@ -127,6 +127,14 @@ namespace GraSimply.Logika.Wolny
             {
                 W("cecha", Bez(c));
             }
+            foreach (KeyValuePair<string, int> l in LicznikiZdarzen)
+            {
+                W("licznik", l.Key, l.Value);
+            }
+            if (WspomnieniaDoWyboru.Count > 0)
+            {
+                W("wspomnienia", string.Join(",", WspomnieniaDoWyboru));
+            }
             StanBadan badania = Badania.Stan(Obozowisko);
             W("badania", badania.Aktualny ?? "-", badania.Zapas);
             foreach (string z in badania.Zrobione)
@@ -298,6 +306,12 @@ namespace GraSimply.Logika.Wolny
                         break;
                     case "cecha":
                         s.Obozowisko.Cechy.Add(c[1]);
+                        break;
+                    case "licznik":
+                        s.LicznikiZdarzen[c[1]] = I(c[2]);
+                        break;
+                    case "wspomnienia":
+                        s.WspomnieniaDoWyboru.AddRange(c[1].Split(','));
                         break;
                     case "droga":
                         s.Drogi.Add((I(c[1]), I(c[2])));

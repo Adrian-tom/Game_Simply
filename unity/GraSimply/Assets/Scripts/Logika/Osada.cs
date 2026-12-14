@@ -630,6 +630,7 @@ namespace GraSimply.Logika
                 cel += 10;
             }
             cel += FlagaD(gracz, "morale_wydarzenia");
+            cel += gracz.Cechy.Contains("opiekun") ? 5 : 0;
             // Premia z przyswojonych myśli (game/mysli.py) i z więzi (game/wiezi.py) — jeszcze nie w porcie.
             if (o.Chory > 0)
             {
