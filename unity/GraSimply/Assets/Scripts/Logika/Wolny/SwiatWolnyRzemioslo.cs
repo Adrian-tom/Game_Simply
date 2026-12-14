@@ -246,6 +246,7 @@ namespace GraSimply.Logika.Wolny
                    : klucz == "chata" ? $"Chata gotowa (+{MiejscaChaty} miejsca)." : $"Gotowe: {NazwaBudowli(klucz)}.");
             }
             PrzeliczMiejsca();
+            BudowlaGotowa(klucz);
             if (!ObozZalozony && Budowle.ContainsValue("namiot") && Budowle.ContainsValue("ognisko"))
             {
                 ObozZalozony = true;
@@ -345,7 +346,7 @@ namespace GraSimply.Logika.Wolny
                 }
                 p.Zaplacony = true;
             }
-            p.Praca += sila * dt;
+            p.Praca += sila * dt * (bohater ? MnoznikPracyBohatera() : 1.0);
             if (bohater)
             {
                 PracaBohatera(dt);

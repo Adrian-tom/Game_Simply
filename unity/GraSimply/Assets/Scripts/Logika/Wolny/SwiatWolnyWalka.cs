@@ -221,7 +221,7 @@ namespace GraSimply.Logika.Wolny
             }
             if (_zaWytchnienie <= 0)
             {
-                Wytrzymalosc = Math.Min(MaxWytrzymalosc, Wytrzymalosc + dt * 34.0);
+                Wytrzymalosc = Math.Min(MaxWytrzymalosc, Wytrzymalosc + dt * 34.0 * MnoznikOdpoczynkuCech());
             }
             return 1.0;
         }
@@ -335,6 +335,7 @@ namespace GraSimply.Logika.Wolny
                 g.Stan = StanWroga.Martwy;
                 g.Timer = 2.2;
                 Zabici++;
+                ZdarzenieCechy("zabici");
                 DodajDoswiadczenie(DoswiadczenieZaWroga(g.Typ), "zabity wróg");
                 return;
             }
@@ -476,6 +477,7 @@ namespace GraSimply.Logika.Wolny
         private void Smierc()
         {
             Zgony++;
+            ZgonCech();
             if (Plecak.Any(p => p.Value > 0))
             {
                 Porzucone.Add(new PorzuconyPlecak { X = X, Y = Y, Zawartosc = Plecak.Where(p => p.Value > 0).ToDictionary(p => p.Key, p => p.Value) });
@@ -627,6 +629,7 @@ namespace GraSimply.Logika.Wolny
         /// <summary>O świcie nocne szkielety się rozsypują, a obóz dostaje czas na łatanie.</summary>
         private void Swit()
         {
+            NocPrzezyta();
             int ile = 0;
             foreach (Wrog g in Wrogowie.Where(g => g.Nocny && g.Stan != StanWroga.Martwy))
             {

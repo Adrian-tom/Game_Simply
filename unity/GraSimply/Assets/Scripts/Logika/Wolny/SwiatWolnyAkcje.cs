@@ -199,6 +199,7 @@ namespace GraSimply.Logika.Wolny
             Pisz($"{char.ToUpperInvariant(opis.Czynnosc[0])}{opis.Czynnosc.Substring(1)}: {string.Join(", ", czesci)}.");
             DodajDoswiadczenie(1, "zbiór");
             UzyjAtrybutu("madrosc");
+            ZbiorCech(opis);
         }
 
         public static string Nazwa(string przedmiot)
@@ -277,6 +278,7 @@ namespace GraSimply.Logika.Wolny
                 Pisz(nazwa);
             }
             PrzeliczMiejsca();
+            if (klucz == "ognisko") { PierwszeOgnisko(); }
             if (!ObozZalozony && Budowle.ContainsValue("namiot") && Budowle.ContainsValue("ognisko"))
             {
                 ObozZalozony = true;
