@@ -259,7 +259,7 @@ namespace GraSimply.Logika.Wolny
             {
                 Id = "b:" + klucz, Nazwa = nazwa, Ikona = klucz, Dostepny = true, Wybrany = s.WybranaBudowla == klucz,
             };
-            KeyValuePair<string, int>[] koszt = s.BudowaZEtapami ? SwiatWolny.KosztCalkowity(klucz) : SwiatWolny.Koszty[klucz];
+            KeyValuePair<string, int>[] koszt = s.KosztBudowli(klucz);
             k.Dostepny = koszt.All(p => s.Razem(p.Key) >= p.Value);
             int szczebel = SwiatWolny.WymaganySzczebel(klucz);
             if (szczebel > s.Szczebel)

@@ -254,6 +254,27 @@ namespace GraSimply.Testy
             }
             Harness.Sprawdz("architekt: każdy materiał -20% w górę", ok);
 
+            // Koszt na kafelku zgadza się z tym, co płacą etapy.
+            SwiatWolny kb = Swiat();
+            kb.BudowaZEtapami = true;
+            int bezA = kb.KosztBudowli(klucz).Sum(x => x.Value);
+            Harness.Rowne("bez architekta koszt to koszt całkowity", SwiatWolny.KosztCalkowity(klucz).Sum(x => x.Value), bezA);
+            kb.Obozowisko.Talenty.Add("architekt");
+            int zaplata = SwiatWolny.Etapy[klucz].SelectMany(et => kb.MaterialyEtapu(et)).Sum(x => x.Value);
+            Harness.Rowne("architekt: koszt na kafelku = suma płatności etapów", zaplata, kb.KosztBudowli(klucz).Sum(x => x.Value));
+            Harness.Sprawdz("architekt obniża pokazany koszt", zaplata < bezA);
+
+            // Zapis: ratunek i licznik zbiorów przeżywają zapis.
+            SwiatWolny zs = Swiat();
+            zs.Obozowisko.Talenty.Add("nieustepliwy");
+            zs.Obozowisko.Talenty.Add("tropiciel");
+            zs.UratujPrzedSmiercia();
+            zs.PremiaZbioru();
+            SwiatWolny zw = SwiatWolny.ZZapisu(zs.DoZapisu());
+            Harness.Sprawdz("po wczytaniu ratunek tej samej doby zużyty", !zw.UratujPrzedSmiercia());
+            Harness.Rowne("po wczytaniu licznik zbiorów trwa (2. zbiór +1)", 1, zw.PremiaZbioru());
+            Harness.Rowne("zapis z talenty_stan jest stabilny", zs.DoZapisu(), SwiatWolny.ZZapisu(zs.DoZapisu()).DoZapisu());
+
             // Legenda osady: +15 punktów procentowych szansy na przybysza.
             Harness.BliskoSiebie("bez legendy bez zmian", 0.0, Swiat().PremiaPrzybysza, 1e-9);
             SwiatWolny l = Swiat();

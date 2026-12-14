@@ -28,7 +28,7 @@ namespace GraSimply.Logika
                 ("kontra", "Kontra", "Riposta ×3,2 zamiast ×2,6."),
                 ("zabojca_potworow", "Zabójca potworów", "+20% obrażeń przeciw wojownikom i magom."),
                 ("zahartowany_w_boju", "Zahartowany w boju", "Zachwianie po ciosie o połowę krótsze."),
-                ("nieustepliwy", "Nieustępliwy", "Raz na dobę zamiast paść zostajesz z 1 HP."),
+                ("nieustepliwy", "Nieustępliwy", "Raz na dobę w walce zamiast paść zostajesz z 1 HP."),
             }),
             ("przetrwanie", "Przetrwanie", new[]
             {

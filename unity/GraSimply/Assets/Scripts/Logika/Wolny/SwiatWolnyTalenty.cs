@@ -173,6 +173,17 @@ namespace GraSimply.Logika.Wolny
             return etap.Materialy.Select(m => new KeyValuePair<string, int>(m.Key, (int)Math.Ceiling(m.Value * 0.8 - 1e-9))).ToArray();
         }
 
+        /// <summary>Koszt budowli pokazany na kafelku: dokładnie to, co zapłacą kolejne etapy (z Architektem).</summary>
+        public KeyValuePair<string, int>[] KosztBudowli(string klucz)
+        {
+            if (!BudowaZEtapami || !Etapy.TryGetValue(klucz, out EtapBudowy[] etapy))
+            {
+                return BudowaZEtapami ? KosztCalkowity(klucz) : Koszty[klucz];
+            }
+            return etapy.SelectMany(MaterialyEtapu).GroupBy(m => m.Key)
+                        .Select(g => new KeyValuePair<string, int>(g.Key, g.Sum(m => m.Value))).ToArray();
+        }
+
         /// <summary>Dodatek do szansy na przybysza (0–1): Legenda osady daje 15 punktów procentowych.</summary>
         public double PremiaPrzybysza => Ma("legenda_osady") ? 0.15 : 0.0;
 
