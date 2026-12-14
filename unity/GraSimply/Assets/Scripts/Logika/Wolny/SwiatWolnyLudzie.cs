@@ -130,7 +130,7 @@ namespace GraSimply.Logika.Wolny
                 return;
             }
             bool pierwszy = !_bylPrzybysz;
-            if (!pierwszy && _rng.Losowa() >= 0.35 + Renoma * 0.03 + Szczebel * 0.1)
+            if (!pierwszy && _rng.Losowa() >= 0.35 + Renoma * 0.03 + Szczebel * 0.1 + PremiaPrzybysza)
             {
                 return;
             }

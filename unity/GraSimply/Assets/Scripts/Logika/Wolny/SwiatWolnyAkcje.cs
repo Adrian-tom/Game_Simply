@@ -191,10 +191,13 @@ namespace GraSimply.Logika.Wolny
                 z.OdrostGodzina = _czasGry + opis.OdrostGodzin;
             }
             var czesci = new List<string>();
+            int premia = PremiaZbioru();
             foreach (KeyValuePair<string, int> p in opis.Plon)
             {
-                Dodaj(p.Key, p.Value);
-                czesci.Add($"+{p.Value} {Nazwa(p.Key)}");
+                int ile = p.Value + premia;
+                premia = 0;
+                Dodaj(p.Key, ile);
+                czesci.Add($"+{ile} {Nazwa(p.Key)}");
             }
             Pisz($"{char.ToUpperInvariant(opis.Czynnosc[0])}{opis.Czynnosc.Substring(1)}: {string.Join(", ", czesci)}.");
             DodajDoswiadczenie(1, "zbiór");
@@ -293,13 +296,13 @@ namespace GraSimply.Logika.Wolny
             if (Ile("jagody") > 0)
             {
                 Plecak["jagody"] = Ile("jagody") - 1;
-                Glod = Math.Min(100.0, Glod + 18.0);
+                Glod = Math.Min(100.0, Glod + 18.0 * MnoznikJedzenia);
                 Pisz("Zjadasz jagody.");
             }
             else if (PrzyObozie() && Obozowisko.Surowce.Wez("zywnosc") > 0)
             {
                 Obozowisko.Surowce["zywnosc"] -= 1;
-                Glod = Math.Min(100.0, Glod + 18.0);
+                Glod = Math.Min(100.0, Glod + 18.0 * MnoznikJedzenia);
                 Pisz("Jesz z zapasów osady.");
             }
             else
@@ -369,7 +372,7 @@ namespace GraSimply.Logika.Wolny
             {
                 bool namiot = MiejsceSnu() == "namiot";
                 Energia = Math.Min(100.0, Energia + godzin * (namiot ? 14.0 : 9.0));
-                Glod = Math.Max(0.0, Glod - godzin * 0.8);
+                Glod = Math.Max(0.0, Glod - godzin * 0.8 * MnoznikGlodu);
                 if (Energia >= 100.0 || (_snNocny && Godzina >= 6.0 && Godzina < 12.0) || Glod <= 5.0)
                 {
                     Spi = false;
@@ -378,17 +381,17 @@ namespace GraSimply.Logika.Wolny
             }
             else
             {
-                Glod = Math.Max(0.0, Glod - godzin * 1.6);
+                Glod = Math.Max(0.0, Glod - godzin * 1.6 * MnoznikGlodu);
                 Energia = Math.Max(0.0, Energia - godzin * 5.0);
             }
 
             if (Glod <= 0.0 || Energia <= 0.0)
             {
-                Hp -= godzin * 4.0;
+                Hp -= godzin * 4.0 * MnoznikStratyGlodu;
             }
             else if (Glod > 30.0)
             {
-                Hp = Math.Min(MaxHp, Hp + godzin * 1.5);
+                Hp = Math.Min(MaxHp, Hp + godzin * 1.5 * MnoznikRegeneracji);
             }
             if (Hp <= 0.0 && !Martwy && WalkaWlaczona)
             {

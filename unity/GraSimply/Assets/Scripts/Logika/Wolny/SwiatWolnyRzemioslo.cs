@@ -306,7 +306,7 @@ namespace GraSimply.Logika.Wolny
             }
             if (najblizszy != null && Brak == null && Place.ContainsKey((najblizszy.X, najblizszy.Y)) && !najblizszy.Zaplacony)
             {
-                Brak = BrakMaterialow(Etapy[najblizszy.Klucz][najblizszy.Etap].Materialy);
+                Brak = BrakMaterialow(MaterialyEtapu(Etapy[najblizszy.Klucz][najblizszy.Etap]));
             }
 
             // Plac bez materiałów nie wiąże rąk: obok można wytworzyć brakujące belki albo zebrać drewno.
@@ -330,7 +330,7 @@ namespace GraSimply.Logika.Wolny
             EtapBudowy e = Etapy[p.Klucz][p.Etap];
             if (!p.Zaplacony)
             {
-                string brak = BrakMaterialow(e.Materialy);
+                string brak = BrakMaterialow(MaterialyEtapu(e));
                 if (brak != null)
                 {
                     if (bohater)
@@ -339,7 +339,7 @@ namespace GraSimply.Logika.Wolny
                     }
                     return;
                 }
-                foreach (KeyValuePair<string, int> m in e.Materialy)
+                foreach (KeyValuePair<string, int> m in MaterialyEtapu(e))
                 {
                     Zabierz(m.Key, m.Value);
                 }
@@ -419,7 +419,7 @@ namespace GraSimply.Logika.Wolny
                 }
                 z.Zaplacone = true;
             }
-            z.Praca += SilaZespolu(sklad) * dt;
+            z.Praca += SilaZespolu(sklad) * dt * TempoZlecen;
             if (tu)
             {
                 PostepPracy = (k.X, k.Y, Math.Min(1.0, z.Praca / z.Co.Praca));
@@ -435,7 +435,7 @@ namespace GraSimply.Logika.Wolny
                 }
                 else
                 {
-                    Wyroby[z.Co.Id] = Wyroby.Wez(z.Co.Id) + z.Co.Ilosc;
+                    Wyroby[z.Co.Id] = Wyroby.Wez(z.Co.Id) + z.Co.Ilosc + DodatkowaSztukaWyrobu();
                 }
             }
             return tu;

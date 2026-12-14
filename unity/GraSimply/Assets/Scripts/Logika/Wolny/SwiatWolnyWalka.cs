@@ -314,8 +314,8 @@ namespace GraSimply.Logika.Wolny
                     continue;
                 }
                 bool riposta = Riposta > 0 || g.Stan == StanWroga.Ogluszony;
-                double sila = Narzedzia.Contains("miecz") ? obrazenia * 1.35 : obrazenia;
-                ZadajWrogowi(g, riposta ? sila * 2.6 : sila, ciezki || riposta);
+                double sila = Narzedzia.Contains("miecz") ? obrazenia * MnoznikMiecza : obrazenia;
+                ZadajWrogowi(g, riposta ? sila * MnoznikRiposty : sila, ciezki || riposta);
                 if (riposta)
                 {
                     Riposta = 0;
@@ -385,7 +385,7 @@ namespace GraSimply.Logika.Wolny
                 {
                     continue;
                 }
-                Odnowienie[id] = czas;
+                Odnowienie[id] = OdnowienieSpecjalnego(czas);
                 _zbior = null;
                 if (id == "wir")
                 {
@@ -416,7 +416,7 @@ namespace GraSimply.Logika.Wolny
             }
             if (Narzedzia.Contains("zbroja"))
             {
-                obrazenia *= 0.75;
+                obrazenia *= MnoznikZbroi;
             }
             obrazenia *= MnoznikRan();
             if (Spi)
@@ -445,13 +445,13 @@ namespace GraSimply.Logika.Wolny
                     return false;
                 }
                 Wytrzymalosc = 0;
-                Zacznij(AkcjaBohatera.Zachwianie, 0.9);
+                Zacznij(AkcjaBohatera.Zachwianie, CzasZachwiania(0.9));
                 Pisz("Gardę przebito!");
                 obrazenia *= 0.5;
             }
             else if (obrazenia >= 12 && Akcja != AkcjaBohatera.Zachwianie)
             {
-                Zacznij(AkcjaBohatera.Zachwianie, 0.35);
+                Zacznij(AkcjaBohatera.Zachwianie, CzasZachwiania(0.35));
             }
             Hp -= obrazenia;
             Zdarzenia.Add(new ZdarzenieWalki { X = X, Y = Y, Rodzaj = "rana" });
@@ -757,7 +757,7 @@ namespace GraSimply.Logika.Wolny
             switch (g.Stan)
             {
                 case StanWroga.Stoi:
-                    if (Dystans(g.X, g.Y, X, Y) < 9.0)
+                    if (Dystans(g.X, g.Y, X, Y) < ZasiegBudzeniaWroga)
                     {
                         g.Stan = StanWroga.Idzie;
                     }

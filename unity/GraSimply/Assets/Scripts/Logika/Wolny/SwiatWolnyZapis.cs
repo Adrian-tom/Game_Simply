@@ -122,6 +122,7 @@ namespace GraSimply.Logika.Wolny
             {
                 W("talent", Bez(tal));
             }
+            W("talenty_stan", _nieustepliwyDzien, _licznikZbiorow);
             foreach (string c in Obozowisko.Cechy)
             {
                 W("cecha", Bez(c));
@@ -290,6 +291,10 @@ namespace GraSimply.Logika.Wolny
                         break;
                     case "talent":
                         s.Obozowisko.Talenty.Add(c[1]);
+                        break;
+                    case "talenty_stan":
+                        s._nieustepliwyDzien = I(c[1]);
+                        s._licznikZbiorow = I(c[2]);
                         break;
                     case "cecha":
                         s.Obozowisko.Cechy.Add(c[1]);
