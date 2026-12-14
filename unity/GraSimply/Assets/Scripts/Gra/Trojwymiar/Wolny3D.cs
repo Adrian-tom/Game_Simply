@@ -404,6 +404,9 @@ namespace GraSimply.Gra.Trojwymiar
                 case AkcjaBohatera.Wir: return Postac3D.CiosWir;
                 case AkcjaBohatera.Szarza: return Postac3D.CiosSztych;
                 case AkcjaBohatera.Okrzyk: return Postac3D.CiosKrzyk;
+                case AkcjaBohatera.Zaklecie: return Postac3D.Zaklecie;
+                case AkcjaBohatera.Rzut: return Postac3D.Zaklecie;
+                case AkcjaBohatera.Sztych: return Postac3D.CiosSztych;
                 default: return Postac3D.Rana;
             }
         }

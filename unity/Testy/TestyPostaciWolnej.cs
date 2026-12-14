@@ -123,7 +123,7 @@ namespace GraSimply.Testy
             Harness.BliskoSiebie("siła 15 daje 1,2", 1.2, s.MnoznikObrazen(cel), 1e-9);
             Harness.BliskoSiebie("rany bez zmian", 1.0, s.MnoznikRan());
             Harness.Sprawdz("zaślepka ratunku nie ratuje", !s.UratujPrzedSmiercia());
-            Harness.Rowne("zaślepka klas zostawia trzy ciosy specjalne", 3, s.SpecjalneTeraz.Length);
+            Harness.Rowne("zaślepka klas zostawia trzy ciosy specjalne", 3, s.SpecjalneTeraz.Count);
         }
 
         private static void PasekStanu()
