@@ -212,6 +212,9 @@ namespace GraSimply.Logika
         public int Glod;
         public List<Rana> Rany = new List<Rana>();
         public bool WObozie = true;
+
+        /// <summary>Ustawiane przez tryb przetrwania: Legenda osady działa tam tylko przez szansę przybysza.</summary>
+        public bool TrybPrzetrwania;
         public int Pokolenie = 1;
         public List<Dictionary<string, object>> Rod = new List<Dictionary<string, object>>();
         public Dictionary<string, Dictionary<string, object>> Mysli =

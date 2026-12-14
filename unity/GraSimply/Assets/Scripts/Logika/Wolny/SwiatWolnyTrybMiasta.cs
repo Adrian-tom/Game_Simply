@@ -97,6 +97,9 @@ namespace GraSimply.Logika.Wolny
             TrybBudowy = false;
             WybranaBudowla = null;
             PanelOtwarty = false;
+            PostacOtwarta = false;
+            HandelOtwarty = false;
+            BadaniaOtwarte = false;
             GoscOtwarty = false;
             ZaZalozeniem = 10.0;
             foreach (Wrog g in Wrogowie.Where(g => g.Stan != StanWroga.Martwy))
@@ -143,6 +146,9 @@ namespace GraSimply.Logika.Wolny
             TrybBudowy = false;
             WybranaBudowla = null;
             PanelOtwarty = false;
+            PostacOtwarta = false;
+            HandelOtwarty = false;
+            BadaniaOtwarte = false;
             Spi = false;
         }
 

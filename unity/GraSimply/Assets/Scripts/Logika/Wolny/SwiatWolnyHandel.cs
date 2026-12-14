@@ -105,7 +105,9 @@ namespace GraSimply.Logika.Wolny
                 w *= 1.25;
             }
             w *= MnoznikCenHandlu(kupno) * MnoznikCenKupca(kupno);
-            return Math.Max(1, (int)Math.Round(w));
+            int cena = Math.Max(1, (int)Math.Round(w));
+            // Premie handlowe nie mogą zrobić z kupna taniej niż sprzedaż u tego samego partnera (pętla na pieniądze).
+            return kupno ? Math.Max(cena, Cena(partner, surowiec)) : cena;
         }
 
         public static int Ryzyko(int odleglosc)
@@ -239,8 +241,9 @@ namespace GraSimply.Logika.Wolny
 
         private void PowrotKarawany(Karawana k)
         {
-            int zysk = (int)(k.Wartosc * (1.0 - k.Strata) * MnoznikZlotaKarawany);
-            string wiesc = $"Karawana wraca z: {Partner(k.Cel).Nazwa}, +{zysk} zł.";
+            // Sieć kupców podbija tylko złoto, które zostaje po zakupie na drogę powrotną.
+            int zysk = (int)(k.Wartosc * (1.0 - k.Strata));
+            int ileKupiono = 0;
             if (k.Zakup != null && zysk > 0)
             {
                 int cena = Cena(k.Cel, k.Zakup, kupno: true);
@@ -248,10 +251,14 @@ namespace GraSimply.Logika.Wolny
                 if (ile > 0)
                 {
                     zysk -= ile * cena;
+                    ileKupiono = ile;
                     Obozowisko.Surowce[k.Zakup] = Obozowisko.Surowce.Wez(k.Zakup) + ile;
-                    wiesc = $"Karawana wraca z: {Partner(k.Cel).Nazwa}. Przywozi {ile} × {NazwaSurowca(k.Zakup)} i {zysk} zł.";
                 }
             }
+            zysk = (int)(zysk * MnoznikZlotaKarawany);
+            string wiesc = ileKupiono > 0
+                ? $"Karawana wraca z: {Partner(k.Cel).Nazwa}. Przywozi {ileKupiono} × {NazwaSurowca(k.Zakup)} i {zysk} zł."
+                : $"Karawana wraca z: {Partner(k.Cel).Nazwa}, +{zysk} zł.";
             Obozowisko.Zloto += zysk;
             Pisz(wiesc);
             ZdarzenieCechy("karawany");

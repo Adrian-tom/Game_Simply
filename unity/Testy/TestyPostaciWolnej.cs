@@ -58,7 +58,7 @@ namespace GraSimply.Testy
                 SwiatWolny w = Swiat();
                 var g = new Wrog { Typ = typ, X = 3, Y = 3, Hp = 10, MaxHp = 10 };
                 w.Wrogowie.Add(g);
-                Prywatna(w, "ZadajWrogowi", g, 9999.0, false);
+                Prywatna(w, "ZadajWrogowi", g, 9999.0, false, true);
                 Harness.Rowne($"zabity {typ} daje {xp} XP", xp, w.Obozowisko.Exp);
             }
         }

@@ -171,7 +171,7 @@ namespace GraSimply.Logika.Wolny
                     string[] atr = Atrybuty.Kolejnosc.Select(a => $"{Atrybuty.Opisy[a].Skrot} {s.Atr(a)}").ToArray();
                     linie.Add(string.Join("  ", atr.Take(3)));
                     linie.Add(string.Join("  ", atr.Skip(3)));
-                    linie.Add("Cechy: " + (g.Cechy.Count == 0 ? "brak" : string.Join(", ", g.Cechy.Select(k => SwiatWolny.CechyZdarzen.First(c => c.Klucz == k).Nazwa))));
+                    linie.Add("Cechy: " + (g.Cechy.Count == 0 ? "brak" : string.Join(", ", g.Cechy.Select(k => SwiatWolny.CechyZdarzen.FirstOrDefault(c => c.Klucz == k)?.Nazwa ?? k))));
                     break;
                 case "cechy":
                     linie.Add("Cechy z wydarzeń:");

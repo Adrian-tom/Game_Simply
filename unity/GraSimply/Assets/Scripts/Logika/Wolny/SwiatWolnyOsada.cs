@@ -97,6 +97,7 @@ namespace GraSimply.Logika.Wolny
             Obozowisko.Chaty = 0;
             Obozowisko.Zloto = 0;
             Obozowisko.WObozie = true;
+            Obozowisko.TrybPrzetrwania = true;
             Obozowisko.Surowce = Logika.Oboz.Surowce.ToDictionary(s => s.Key, s => 0);
         }
 

@@ -127,6 +127,11 @@ namespace GraSimply.Logika.Wolny
             {
                 W("cecha", Bez(c));
             }
+            W("karma", Obozowisko.Karma);
+            if (Obozowisko.BiegleSkille != null)
+            {
+                W("biegly", Obozowisko.BiegleSkille.Count == 0 ? "-" : string.Join(",", Obozowisko.BiegleSkille));
+            }
             foreach (KeyValuePair<string, int> l in LicznikiZdarzen)
             {
                 W("licznik", l.Key, l.Value);
@@ -306,6 +311,12 @@ namespace GraSimply.Logika.Wolny
                         break;
                     case "cecha":
                         s.Obozowisko.Cechy.Add(c[1]);
+                        break;
+                    case "karma":
+                        s.Obozowisko.Karma = I(c[1]);
+                        break;
+                    case "biegly":
+                        s.Obozowisko.BiegleSkille = c[1] == "-" ? new List<string>() : c[1].Split(',').ToList();
                         break;
                     case "licznik":
                         s.LicznikiZdarzen[c[1]] = I(c[2]);

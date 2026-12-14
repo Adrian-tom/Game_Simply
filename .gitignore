@@ -24,3 +24,6 @@ unity/GraSimply/Assets/_Wypiek.meta
 
 # Lokalny graf kodu z graphify (odtwarza go: graphify update .)
 graphify-out/
+
+# Robocze pliki agentów (plany wykonywane przez subagentów)
+.superpowers/

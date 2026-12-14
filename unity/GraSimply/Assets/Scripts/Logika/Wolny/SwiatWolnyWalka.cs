@@ -331,10 +331,21 @@ namespace GraSimply.Logika.Wolny
             }
         }
 
-        private void ZadajWrogowi(Wrog g, double obrazenia, bool ciezki)
+        /// <summary>
+        /// Obrażenia dla wroga. Tylko cios bohatera (<paramref name="odBohatera"/>) korzysta z jego mnożników, ćwiczy siłę
+        /// i daje doświadczenie oraz licznik cechy; wieża i strażnik dostają jedynie klątwę Nekromanty na wrogu.
+        /// </summary>
+        private void ZadajWrogowi(Wrog g, double obrazenia, bool ciezki, bool odBohatera = true)
         {
-            obrazenia *= MnoznikObrazen(g);
-            UzyjAtrybutu("sila");
+            if (odBohatera)
+            {
+                obrazenia *= MnoznikObrazen(g);
+                UzyjAtrybutu("sila");
+            }
+            else if (g.Klatwa > 0)
+            {
+                obrazenia *= 1.5;
+            }
             g.Hp -= obrazenia;
             Zdarzenia.Add(new ZdarzenieWalki { X = g.X, Y = g.Y, Rodzaj = "trafienie" });
             if (g.Hp <= 0)
@@ -342,8 +353,11 @@ namespace GraSimply.Logika.Wolny
                 g.Stan = StanWroga.Martwy;
                 g.Timer = 2.2;
                 Zabici++;
-                ZdarzenieCechy("zabici");
-                DodajDoswiadczenie(DoswiadczenieZaWroga(g.Typ), "zabity wróg");
+                if (odBohatera)
+                {
+                    ZdarzenieCechy("zabici");
+                    DodajDoswiadczenie(DoswiadczenieZaWroga(g.Typ), "zabity wróg");
+                }
                 return;
             }
             // Wojownika przerywa dopiero mocny cios; słabszych każdy.

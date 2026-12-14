@@ -602,7 +602,7 @@ namespace GraSimply.Logika
             // 6b. relacje między osadnikami (game/wiezi.py) — czekają na swój etap portu.
 
             // 7. wieść niesie się sama
-            if (gracz.MaTalent("legenda_osady") && WolneChaty(gracz) > 0 && rng.Losowa() < 0.04)
+            if (!gracz.TrybPrzetrwania && gracz.MaTalent("legenda_osady") && WolneChaty(gracz) > 0 && rng.Losowa() < 0.04)
             {
                 kronika.Add("  🌟  " + ZatrudnijOsadnika(gracz, rng, "drwal", true).Trim()
                             + " Przyciągnęła go twoja sława.");

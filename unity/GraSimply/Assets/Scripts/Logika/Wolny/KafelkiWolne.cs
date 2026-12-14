@@ -61,10 +61,7 @@ namespace GraSimply.Logika.Wolny
                 k.Akcje.Add(Akcja("a:magazyn", "Magazyn", "T", "magazyn", s.PrzyObozie(), false));
             }
             k.Akcje.Add(Akcja("a:osada", s.TrybMiasta ? "Rada" : "Osada", "Tab", "osada", true, s.PanelOtwarty && !s.HandelOtwarty && !s.BadaniaOtwarte && !s.PostacOtwarta));
-            if (!s.KameraMiejska)
-            {
-                k.Akcje.Add(Akcja("p:otworz", "Postać", "P", "bohater", true, s.PostacOtwarta));
-            }
+            k.Akcje.Add(Akcja("p:otworz", "Postać", "P", "bohater", true, s.PostacOtwarta));
             if (!s.KameraMiejska)
             {
                 k.Akcje.Add(Akcja("a:jedz", "Jedz", "F", "jedz", s.MoznaJesc, false));

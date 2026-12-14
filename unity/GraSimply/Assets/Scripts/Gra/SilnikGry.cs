@@ -478,9 +478,12 @@ namespace GraSimply.Gra
             {
                 _grafika3D.PrzyblizMiasto(Input.mouseScrollDelta.y);
             }
-            if (Input.GetKeyDown(KeyCode.Q)) { klik = "s:wir"; }
-            if (Input.GetKeyDown(KeyCode.C)) { klik = "s:szarza"; }
-            if (Input.GetKeyDown(KeyCode.V)) { klik = "s:okrzyk"; }
+            // Q, C i V wybierają ciosy bieżącej klasy (Wędrowiec: wir, szarża, okrzyk).
+            string specjal = null;
+            if (Input.GetKeyDown(KeyCode.Q)) { specjal = swiat.SpecjalDlaKlawisza("Q"); }
+            if (Input.GetKeyDown(KeyCode.C)) { specjal = swiat.SpecjalDlaKlawisza("C"); }
+            if (Input.GetKeyDown(KeyCode.V)) { specjal = swiat.SpecjalDlaKlawisza("V"); }
+            if (specjal != null) { klik = "s:" + specjal; }
 
             bool cios = Input.GetKeyDown(KeyCode.J);
             (double X, double Y)? celWalki = null;

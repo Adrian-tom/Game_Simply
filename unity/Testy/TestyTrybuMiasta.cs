@@ -298,7 +298,7 @@ namespace GraSimply.Testy
         {
             SwiatWolny s = Miasto();
             KafelkiWolne k = KafelkiWolne.Z(s);
-            Harness.Sprawdz("pasek kamery: buduj, rada, bohater", k.Akcje.Select(a => a.Id).SequenceEqual(new[] { "a:buduj", "a:osada", "a:bohater" }));
+            Harness.Sprawdz("pasek kamery: buduj, rada, postać, bohater", k.Akcje.Select(a => a.Id).SequenceEqual(new[] { "a:buduj", "a:osada", "p:otworz", "a:bohater" }));
             s.Aktualizuj(0.02, new Wejscie { Klik = "a:bohater" });
             Harness.Sprawdz("pasek bohatera ma też jedzenie i sen", KafelkiWolne.Z(s).Akcje.Any(a => a.Id == "a:jedz"));
             s.Aktualizuj(0.02, new Wejscie { Klik = "a:bohater" });

@@ -73,6 +73,19 @@ namespace GraSimply.Logika.Wolny
             }
         }
 
+        /// <summary>Id ciosu specjalnego przypisanego do klawisza (Q, C, V) w bieżącej klasie; null, gdy brak.</summary>
+        public string SpecjalDlaKlawisza(string klawisz)
+        {
+            foreach ((string id, string _, string k, double _) in SpecjalneTeraz)
+            {
+                if (k == klawisz)
+                {
+                    return id;
+                }
+            }
+            return null;
+        }
+
         /// <summary>Krótki, prawdziwy opis klasy do panelu postaci.</summary>
         public static string OpisKlasy(string klasa)
         {
@@ -128,6 +141,7 @@ namespace GraSimply.Logika.Wolny
                 return false;
             }
             KlasaBohatera = klasa;
+            PotrzebnyZapis = true;
             Hp = Math.Min(Hp, MaxHp);
             Pisz($"Wybierasz klasę: {klasa}.");
             return true;

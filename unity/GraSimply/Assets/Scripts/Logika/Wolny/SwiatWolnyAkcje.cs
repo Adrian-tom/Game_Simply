@@ -18,6 +18,12 @@ namespace GraSimply.Logika.Wolny
             if (w.Panel)
             {
                 PanelOtwarty = !PanelOtwarty;
+                if (!PanelOtwarty)
+                {
+                    PostacOtwarta = false;
+                    HandelOtwarty = false;
+                    BadaniaOtwarte = false;
+                }
             }
             Kliknij(w.Klik);
             if (w.Poloz)

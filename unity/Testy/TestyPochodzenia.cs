@@ -193,7 +193,7 @@ namespace GraSimply.Testy
             {
                 var w = new Wrog { Typ = TypWroga.Slugus, X = 3, Y = 3, Hp = 10, MaxHp = 10 };
                 k.Wrogowie.Add(w);
-                Prywatna(k, "ZadajWrogowi", w, 9999.0, false);
+                Prywatna(k, "ZadajWrogowi", w, 9999.0, false, true);
             }
             Harness.Rowne("zabici wrogowie zwiększają licznik", 3, k.LicznikZdarzen("zabici"));
         }
