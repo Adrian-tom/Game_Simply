@@ -81,6 +81,7 @@ namespace GraSimply.Logika.Wolny
                 PanelOtwarty = BadaniaOtwarte;
                 GoscOtwarty = false;
                 HandelOtwarty = false;
+                PostacOtwarta = false;
                 TrybBudowy = false;
                 StronaBadan = 0;
                 return;

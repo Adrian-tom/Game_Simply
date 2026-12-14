@@ -78,6 +78,10 @@ namespace GraSimply.Logika.Wolny
             {
                 return null;
             }
+            if (s.PostacOtwarta)
+            {
+                return PanelPostaci(s);
+            }
             if (s.HandelOtwarty)
             {
                 return PanelHandlu(s);
@@ -126,6 +130,65 @@ namespace GraSimply.Logika.Wolny
                 int bezDrogi = s.Domy.Keys.Count(d => !s.DomPodlaczony(d));
                 linie.Add(ostatni ? $"Mieszkańcy: {s.Mieszkancy}. Domy: {s.Domy.Count}, bez drogi do składu: {bezDrogi}."
                                   : $"Szczebel: {s.NazwaSzczebla}. Na {SwiatWolny.Szczeble[s.Szczebel + 1].Nazwa.ToLowerInvariant()}: {string.Join(", ", s.BrakiSzczebla())}.");
+            }
+            return linie;
+        }
+
+        /// <summary>Zawija tekst między słowami na linie do <paramref name="znakow"/> znaków (słowo dłuższe zostaje w całości).</summary>
+        public static List<string> Zawin(string tekst, int znakow)
+        {
+            var linie = new List<string>();
+            string biezaca = "";
+            foreach (string slowo in (tekst ?? "").Split(' '))
+            {
+                if (biezaca.Length > 0 && biezaca.Length + 1 + slowo.Length > znakow)
+                {
+                    linie.Add(biezaca);
+                    biezaca = slowo;
+                }
+                else
+                {
+                    biezaca = biezaca.Length == 0 ? slowo : biezaca + " " + slowo;
+                }
+            }
+            linie.Add(biezaca);
+            return linie;
+        }
+
+        /// <summary>Panel postaci (P): tekst nad zakładkami; wiersze wybranej zakładki leżą w <see cref="KafelkiWolne.Decyzje"/>.</summary>
+        private static List<string> PanelPostaci(SwiatWolny s)
+        {
+            Gracz g = s.Obozowisko;
+            var linie = new List<string> { "POSTAĆ" };
+            switch (s.AktywnaZakladkaPostaci())
+            {
+                case "postac":
+                    linie.Add(g.Poziom < Gracz.ExpProgi.Length ? $"Poziom {g.Poziom} · XP {g.Exp}/{Gracz.ExpProgi[g.Poziom]}" : $"Poziom {g.Poziom} (maks.) · XP {g.Exp}");
+                    linie.Add($"Punkty talentów: {g.PunktyTalentow}");
+                    linie.Add("Klasa: " + (s.KlasaBohatera ?? "Wędrowiec") + (s.MoznaWybracKlase ? " (czeka wybór)" : ""));
+                    linie.Add($"Maks. HP: {(int)System.Math.Round(s.MaxHp)}");
+                    linie.Add("Pochodzenie: " + (g.Pochodzenie != null ? SwiatWolny.NazwaPochodzenia(g.Pochodzenie) : s.WspomnieniaDoWyboru.Count > 0 ? "czeka wybór" : "nieznane"));
+                    string[] atr = Atrybuty.Kolejnosc.Select(a => $"{Atrybuty.Opisy[a].Skrot} {s.Atr(a)}").ToArray();
+                    linie.Add(string.Join("  ", atr.Take(3)));
+                    linie.Add(string.Join("  ", atr.Skip(3)));
+                    linie.Add("Cechy: " + (g.Cechy.Count == 0 ? "brak" : string.Join(", ", g.Cechy.Select(k => SwiatWolny.CechyZdarzen.First(c => c.Klucz == k).Nazwa))));
+                    break;
+                case "cechy":
+                    linie.Add("Cechy z wydarzeń:");
+                    break;
+                case "klasa":
+                    linie.Add($"Klasę wybierasz raz. Polecana: {s.PolecanaKlasa()}.");
+                    break;
+                case "wspomnienie":
+                    linie.Add("Skąd pochodzisz? Wybierz jedno.");
+                    break;
+                default:
+                    linie.Add($"Punkty talentów: {g.PunktyTalentow}");
+                    if (Talenty.GalezZablokowana(s.AktywnaZakladkaPostaci()))
+                    {
+                        linie.Add("Gałąź zablokowana: " + Talenty.PowodUmyslu + ".");
+                    }
+                    break;
             }
             return linie;
         }
@@ -222,6 +285,16 @@ namespace GraSimply.Logika.Wolny
             if (s.Spi)
             {
                 return "Śpisz… dowolny ruch cię obudzi";
+            }
+            if (s.PanelOtwarty && s.PostacOtwarta)
+            {
+                switch (s.AktywnaZakladkaPostaci())
+                {
+                    case "klasa": return "Klik wybiera klasę na stałe · P zamknij";
+                    case "wspomnienie": return "Klik wybiera pochodzenie · P zamknij";
+                    case "postac": case "cechy": return "Zakładki: cechy i gałęzie talentów · P zamknij";
+                    default: return "Klik wykupuje talent za punkt · P zamknij";
+                }
             }
             if (s.PanelOtwarty && s.HandelOtwarty)
             {

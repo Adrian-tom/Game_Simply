@@ -63,6 +63,9 @@ namespace GraSimply.Testy
 
             (int X, int Y) o = Wolny(s);
             Harness.Sprawdz("ognisko stoi", s.PostawNa("ognisko", o.X, o.Y));
+            Harness.Rowne("po ognisku najpierw wspomnienie (sprawa pilna)", "wspomnienie", Id(s));
+            Harness.Rowne("wspomnienie ma numer 0", 0, CeleWolne.Aktualny(s).Numer);
+            s.WybierzPochodzenie(s.WspomnieniaDoWyboru[0]);
             Harness.Rowne("po ognisku: drewno na namiot", "zbierz-namiot", Id(s));
 
             s.Plecak["drewno"] = 30;

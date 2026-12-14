@@ -63,6 +63,15 @@ namespace GraSimply.Logika.Wolny
                 return Cel("spij", 0, maGdzie ? "Jesteś zmęczony: wróć do posłania i naciśnij Z"
                                               : "Jesteś zmęczony: rozłóż śpiwór (B) i naciśnij Z");
             }
+            // Sprawy postaci nie mają terminu, ale czekają na decyzję, więc stoją przed zwykłymi celami.
+            if (s.WspomnieniaDoWyboru.Count > 0)
+            {
+                return Cel("wspomnienie", 0, "Wspomnienie przy ognisku: P, wybierz, skąd pochodzisz");
+            }
+            if (s.MoznaWybracKlase)
+            {
+                return Cel("klasa", 0, "Awans! P, zakładka Klasa: wybierz klasę bohatera");
+            }
             return null;
         }
 

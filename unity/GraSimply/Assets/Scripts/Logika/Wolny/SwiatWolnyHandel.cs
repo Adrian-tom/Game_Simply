@@ -129,6 +129,7 @@ namespace GraSimply.Logika.Wolny
                 PanelOtwarty = HandelOtwarty;
                 GoscOtwarty = false;
                 BadaniaOtwarte = false;
+                PostacOtwarta = false;
                 TrybBudowy = false;
                 return;
             }

@@ -366,7 +366,7 @@ namespace GraSimply.Testy
 
             SwiatWolny g = ZGosciem();
             k = KafelkiWolne.Z(g);
-            Harness.Rowne("przybysz dodaje kafelek do paska", 6, k.Akcje.Count);
+            Harness.Rowne("przybysz dodaje kafelek do paska", 7, k.Akcje.Count);
             g.Aktualizuj(0.01, new Wejscie { Klik = "g:otworz" });
             k = KafelkiWolne.Z(g);
             Harness.Sprawdz("karta ma Przyjmij i Odpraw", k.Decyzje.Select(d => d.Id).SequenceEqual(new[] { "g:tak", "g:nie" }));

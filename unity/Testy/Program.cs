@@ -86,6 +86,7 @@ namespace GraSimply.Testy
             TestyTalentow.Uruchom();
             TestyKlas.Uruchom();
             TestyPochodzenia.Uruchom();
+            TestyPaneluPostaci.Uruchom();
 
             string piksele = Path.Combine(katalog, "piksele.json");
             if (File.Exists(piksele))

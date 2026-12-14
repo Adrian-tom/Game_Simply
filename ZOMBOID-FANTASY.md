@@ -182,6 +182,16 @@ Ograniczenie: bot nie stawia zamkniętego pierścienia palisady ani wież, więc
 - **Utrzymanie:** od wioski budynki kosztują złoto dziennie, a jego brak obniża morale. Obóz nie płaci. Złoto widać na pasku stanu.
 - **Uproszczenia:** bez eskorty karawan i bez miast odkrywanych na mapie. Sklep i stajnie zostają w paczce „świat i przygoda”, bo działają dopiero z wyprawami bohatera.
 
+## Faza 11: postać bohatera (zrobione)
+
+- **Rozwój:** doświadczenie za zabitych wrogów, zbiory, budowy i awans osady daje 11 poziomów (progi jak w Nowej grze). Każdy awans to punkt talentu. Atrybuty rosną od używania: siła od trafień, zręczność od uników, kondycja od pracy przy budowie, mądrość od zbiorów, inteligencja od zleceń, charyzma od przybyszów i karawan. Maks. HP to 100, +5 za poziom i +3 za punkt kondycji ponad 10, plus premie klasy, pochodzenia i cech.
+- **Klasa:** raz na grę, od 3. poziomu, z pięciu (Wojownik, Mag, Łotrzyk, Druid, Nekromanta). Każda ma premię do HP i trzy własne ciosy specjalne (Q, C, V, jak dotąd tylko nocą). Wędrowiec bez klasy zostaje przy wirze, szarży i okrzyku. Polecana klasa wynika z najwyższego atrybutu.
+- **Talenty:** sześć gałęzi po pięć węzłów, węzeł za punkt, po kolei, od poziomów 1, 1, 4, 7 i 10. Gałąź Umysł jest zablokowana do etapu rozmów, bo jej talenty działają dopiero tam.
+- **Pochodzenie i cechy:** przy pierwszym ognisku (raz na grę) bohater wybiera jedno z trzech wspomnień, które daje atrybuty, biegłości, złoto, surowce i HP. Osiem cech przychodzi za wydarzenia (zabici wrogowie, przeżyte noce, zbiory, budowle, karawany, liczba osadników, śmierci).
+- **Panel postaci (P):** poziom i XP, klasa, maks. HP, pochodzenie, atrybuty i cechy. Zakładki: Postać, Cechy, Wspomnienie i Klasa (tylko gdy jest co wybierać) oraz sześć gałęzi talentów po jednej naraz. Klik w węzeł wykupuje talent, klik w klasę lub wspomnienie wybiera je na stałe. P, Esc i prawy klik zamykają panel, a otwarcie innego panelu zamyka ten. Czekające wspomnienie i wybór klasy są pilnym celem (numer 0).
+- **Poprawki przy okazji:** pociski bohatera sprawdzają cały odcinek przebyty w klatce, więc nie przeskakują wroga przy dużym kroku czasu. Premia HP z pochodzenia podnosi też obecne HP.
+- **Zapis:** wersja 6; stary zapis wczytuje się z Wędrowcem na 1. poziomie.
+
 ## Co dalej (jeszcze niezrobione)
 0. Tryb miasta po szczeblu Miasto: M0 i M1 gotowe, dalej M2 (wózki, pierwszy łańcuch). Plan w `KONCEPT-TRYB-MIASTA.md`.
 1. Kolejne budynki produkcyjne (pola, skryptorium z badaniami).

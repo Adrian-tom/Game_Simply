@@ -110,7 +110,7 @@ namespace GraSimply.Testy
             Harness.Sprawdz("tło plecaka jest półprzezroczyste", k.Alfa(12, 90) > 0 && k.Alfa(12, 90) < 255);
             Przycisk p = pulpit.PrzyciskiWolne[0];
             Harness.Sprawdz("kafelek paska przykrywa scenę", k.Alfa(p.X + p.Szer - 6, p.Y + 6) >= 200);
-            Harness.Rowne("kafelki działają też na nakładce", 5, pulpit.PrzyciskiWolne.Count);
+            Harness.Rowne("kafelki działają też na nakładce", 6, pulpit.PrzyciskiWolne.Count);
         }
     }
 }

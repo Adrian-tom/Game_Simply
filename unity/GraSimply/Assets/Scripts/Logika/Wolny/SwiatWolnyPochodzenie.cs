@@ -122,6 +122,16 @@ namespace GraSimply.Logika.Wolny
             {
                 return "";
             }
+            return $"{d.Nazwa}. {d.Opis} Skutki: {OpisSkutkow(klucz)}.";
+        }
+
+        /// <summary>Same skutki pochodzenia, po przecinku (np. „+1 Siła, +12 maks. HP”); do krótkiego wiersza w panelu postaci.</summary>
+        public static string OpisSkutkow(string klucz)
+        {
+            if (klucz == null || !Pochodzenia.TryGetValue(klucz, out DanePochodzenia d))
+            {
+                return "";
+            }
             var skutki = new List<string>();
             foreach (SkutekPochodzenia s in d.Skutki)
             {
@@ -135,7 +145,7 @@ namespace GraSimply.Logika.Wolny
                     case "karma": skutki.Add($"karma {(s.Ile >= 0 ? "+" : "−")}{Math.Abs(s.Ile)}"); break;
                 }
             }
-            return $"{d.Nazwa}. {d.Opis} Skutki: {string.Join(", ", skutki)}.";
+            return string.Join(", ", skutki);
         }
 
         /// <summary>Wybór pochodzenia z listy wspomnień; true, gdy przyjęty. Nakłada skutki i czyści listę.</summary>
@@ -172,6 +182,9 @@ namespace GraSimply.Logika.Wolny
                 }
             }
             g.Pochodzenie = klucz;
+            // Premia HP z pochodzenia podnosi maksimum, więc bohater dostaje ją od razu także do obecnego HP.
+            int premiaHp = d.Skutki.Where(s => s.Typ == "hp").Sum(s => s.Ile);
+            Hp = Math.Min(MaxHp, Hp + premiaHp);
             WspomnieniaDoWyboru.Clear();
             PotrzebnyZapis = true;
             Pisz($"Wspominasz, skąd pochodzisz: {d.Nazwa}.");

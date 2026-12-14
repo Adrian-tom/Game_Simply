@@ -107,6 +107,7 @@ namespace GraSimply.Logika.Wolny
                 GoscOtwarty = false;
                 HandelOtwarty = false;
                 BadaniaOtwarte = false;
+                PostacOtwarta = false;
                 return true;
             }
             return false;
@@ -153,6 +154,11 @@ namespace GraSimply.Logika.Wolny
                 KliknijBadania(id);
                 return;
             }
+            if (id.StartsWith("p:"))
+            {
+                KliknijPostac(id);
+                return;
+            }
             if (id.StartsWith("k:"))
             {
                 Kategoria = wartosc;
@@ -186,13 +192,15 @@ namespace GraSimply.Logika.Wolny
                 TrybBudowy = !TrybBudowy;
                 WybranaBudowla = null;
                 PanelOtwarty = false;
+                PostacOtwarta = false;
                 PoprawKategorie();
             }
             else if (id == "a:osada")
             {
-                bool inny = HandelOtwarty || BadaniaOtwarte;
+                bool inny = HandelOtwarty || BadaniaOtwarte || PostacOtwarta;
                 HandelOtwarty = false;
                 BadaniaOtwarte = false;
+                PostacOtwarta = false;
                 if (inny)
                 {
                     PanelOtwarty = false;

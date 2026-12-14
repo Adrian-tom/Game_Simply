@@ -961,17 +961,43 @@ namespace GraSimply.Logika.Wolny
             SynchronizujPostacie();
         }
 
+        /// <summary>Odległość punktu od odcinka (x0,y0)-(x1,y1) i miejsce najbliższego punktu na nim (0 = początek, 1 = koniec).</summary>
+        private static (double Odleglosc, double T) DystansDoOdcinka(double px, double py, double x0, double y0, double x1, double y1)
+        {
+            double dx = x1 - x0, dy = y1 - y0;
+            double dl2 = dx * dx + dy * dy;
+            double t = dl2 < 1e-12 ? 0.0 : Math.Max(0.0, Math.Min(1.0, ((px - x0) * dx + (py - y0) * dy) / dl2));
+            double cx = x0 + dx * t, cy = y0 + dy * t;
+            return (Math.Sqrt((px - cx) * (px - cx) + (py - cy) * (py - cy)), t);
+        }
+
         private void KrokPociskow(double dt)
         {
             for (int i = Pociski.Count - 1; i >= 0; i--)
             {
                 Pocisk p = Pociski[i];
+                double x0 = p.X, y0 = p.Y;
                 p.X += p.VX * dt;
                 p.Y += p.VY * dt;
                 p.Zycie -= dt;
                 if (p.Bohatera)
                 {
-                    Wrog cel = Wrogowie.FirstOrDefault(g => g.Stan != StanWroga.Martwy && Dystans(g.X, g.Y, p.X, p.Y) < 0.6);
+                    // Przy dużym kroku czasu pocisk pokonuje kilka kafli naraz: liczy się cały odcinek, a nie sam jego koniec.
+                    Wrog cel = null;
+                    double najblizej = double.MaxValue;
+                    foreach (Wrog g in Wrogowie)
+                    {
+                        if (g.Stan == StanWroga.Martwy)
+                        {
+                            continue;
+                        }
+                        (double odl, double t) = DystansDoOdcinka(g.X, g.Y, x0, y0, p.X, p.Y);
+                        if (odl < 0.6 && t < najblizej)
+                        {
+                            najblizej = t;
+                            cel = g;
+                        }
+                    }
                     if (cel != null)
                     {
                         ZadajWrogowi(cel, p.Obrazenia, true);

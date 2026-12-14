@@ -135,6 +135,15 @@ namespace GraSimply.Testy
                     return new Wejscie { Klik = "a:jedz" };
                 case "jagody":
                     return Zbieraj("jagody");
+                case "wspomnienie":
+                    // Jak człowiek: otwiera panel postaci (P), bierze pierwsze wspomnienie i zamyka panel.
+                    _kolejka.Enqueue(new Wejscie { Klik = "p:poch:" + _s.WspomnieniaDoWyboru[0] });
+                    _kolejka.Enqueue(new Wejscie { Klik = "p:otworz" });
+                    return new Wejscie { Klik = "p:otworz" };
+                case "klasa":
+                    _kolejka.Enqueue(new Wejscie { Klik = "p:k:Wojownik" });
+                    _kolejka.Enqueue(new Wejscie { Klik = "p:otworz" });
+                    return new Wejscie { Klik = "p:otworz" };
                 case "do-zapasow":
                     return DoObozu();
                 case "spij":
@@ -664,7 +673,7 @@ namespace GraSimply.Testy
 
         private bool Gotowy(string id)
         {
-            return !_s.Odnowienie.TryGetValue(id, out double zostalo) || zostalo <= 0;
+            return _s.SpecjalneTeraz.Any(c => c.Id == id) && (!_s.Odnowienie.TryGetValue(id, out double zostalo) || zostalo <= 0);
         }
     }
 

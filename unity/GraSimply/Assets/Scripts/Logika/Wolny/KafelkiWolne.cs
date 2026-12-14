@@ -18,6 +18,12 @@ namespace GraSimply.Logika.Wolny
 
         public bool Dostepny = true;
         public bool Wybrany;
+
+        /// <summary>
+        /// Niski wiersz panelu: nazwa małą czcionką (pusta nazwa = bez tej linii), a każda część opisu to osobna linia
+        /// na całą szerokość, bez ikony i bez przecinków. Dla długich tekstów, np. talentów i klas.
+        /// </summary>
+        public bool Zwarty;
     }
 
     /// <summary>Wszystkie kafelki na jedną klatkę. Rząd budowli i zajęcia są puste, gdy nie ma ich gdzie pokazać.</summary>
@@ -54,7 +60,11 @@ namespace GraSimply.Logika.Wolny
             {
                 k.Akcje.Add(Akcja("a:magazyn", "Magazyn", "T", "magazyn", s.PrzyObozie(), false));
             }
-            k.Akcje.Add(Akcja("a:osada", s.TrybMiasta ? "Rada" : "Osada", "Tab", "osada", true, s.PanelOtwarty && !s.HandelOtwarty && !s.BadaniaOtwarte));
+            k.Akcje.Add(Akcja("a:osada", s.TrybMiasta ? "Rada" : "Osada", "Tab", "osada", true, s.PanelOtwarty && !s.HandelOtwarty && !s.BadaniaOtwarte && !s.PostacOtwarta));
+            if (!s.KameraMiejska)
+            {
+                k.Akcje.Add(Akcja("p:otworz", "Postać", "P", "bohater", true, s.PostacOtwarta));
+            }
             if (!s.KameraMiejska)
             {
                 k.Akcje.Add(Akcja("a:jedz", "Jedz", "F", "jedz", s.MoznaJesc, false));
@@ -75,6 +85,11 @@ namespace GraSimply.Logika.Wolny
             if (s.Gosc != null)
             {
                 k.Akcje.Add(Akcja("g:otworz", "Przybysz", "G", "osada", true, s.GoscOtwarty));
+            }
+            if (s.PostacOtwarta)
+            {
+                KafelkiPostaci(s, k);
+                return k;
             }
             if (s.HandelOtwarty)
             {
@@ -210,6 +225,101 @@ namespace GraSimply.Logika.Wolny
             k.Decyzje.Add(new Kafelek { Id = "t:wyslij", Nazwa = "Wyślij", Ikona = "targ" });
             k.Decyzje.Add(new Kafelek { Id = "t:zakup", Nazwa = zakup, Ikona = "targ" });
             k.Decyzje.Add(new Kafelek { Id = "t:wroc", Nazwa = "Wróć", Ikona = "targ" });
+        }
+
+        /// <summary>Szerokość linii opisu w wierszu zwartym (356 px szerokości panelu przy 11,5 px na znak).</summary>
+        public const int ZnakowWZwartym = 29;
+
+        /// <summary>Panel postaci: zakładki jako krótkie przyciski, a pod nimi wiersze wybranej zakładki.</summary>
+        private static void KafelkiPostaci(SwiatWolny s, KafelkiWolne k)
+        {
+            string aktywna = s.AktywnaZakladkaPostaci();
+            foreach (string id in s.ZakladkiPostaci())
+            {
+                k.Decyzje.Add(new Kafelek { Id = "p:galaz:" + id, Nazwa = NazwaZakladki(id), Wybrany = id == aktywna });
+            }
+            switch (aktywna)
+            {
+                case "postac":
+                    break;
+                case "cechy":
+                    foreach (SwiatWolny.OpisCechy c in SwiatWolny.CechyZdarzen.Where(ce => s.Obozowisko.Cechy.Contains(ce.Klucz)))
+                    {
+                        var w = new Kafelek { Id = "p:c:" + c.Klucz, Nazwa = "", Zwarty = true };
+                        foreach (string l in WidokWolny.Zawin($"{c.Nazwa}: {c.Opis}", ZnakowWZwartym))
+                        {
+                            w.Opis.Add((l, true));
+                        }
+                        k.Decyzje.Add(w);
+                    }
+                    break;
+                case "klasa":
+                    string polecana = s.PolecanaKlasa();
+                    foreach (string klasa in SwiatWolny.Klasy)
+                    {
+                        string powod = s.PowodKlasy(klasa);
+                        var w = new Kafelek { Id = "p:k:" + klasa, Nazwa = klasa, Zwarty = true, Dostepny = powod == null, Wybrany = klasa == polecana };
+                        if (klasa == polecana)
+                        {
+                            w.Stan = ("polecana", true);
+                        }
+                        foreach (string l in WidokWolny.Zawin(SwiatWolny.OpisKlasy(klasa), ZnakowWZwartym))
+                        {
+                            w.Opis.Add((l, true));
+                        }
+                        k.Decyzje.Add(w);
+                    }
+                    break;
+                case "wspomnienie":
+                    foreach (string klucz in s.WspomnieniaDoWyboru)
+                    {
+                        var w = new Kafelek { Id = "p:poch:" + klucz, Nazwa = SwiatWolny.NazwaPochodzenia(klucz), Zwarty = true };
+                        foreach (string l in WidokWolny.Zawin(SwiatWolny.OpisSkutkow(klucz), ZnakowWZwartym))
+                        {
+                            w.Opis.Add((l, true));
+                        }
+                        k.Decyzje.Add(w);
+                    }
+                    break;
+                default:
+                    var galaz = Talenty.Galezie.First(g => g.Id == aktywna);
+                    foreach (var wezel in galaz.Wezly)
+                    {
+                        bool ma = s.Obozowisko.MaTalent(wezel.Klucz);
+                        string powod = s.PowodTalentu(wezel.Klucz);
+                        var w = new Kafelek { Id = "p:t:" + wezel.Klucz, Nazwa = wezel.Nazwa, Zwarty = true, Dostepny = powod == null, Wybrany = ma };
+                        w.Stan = ma ? ("masz", true)
+                               : powod == null ? ("kup", true)
+                               : Talenty.GalezZablokowana(galaz.Id) ? ("zablokowany", false) : ("teraz nie", false);
+                        foreach (string l in WidokWolny.Zawin(wezel.Opis, ZnakowWZwartym))
+                        {
+                            w.Opis.Add((l, true));
+                        }
+                        // Powód blokady całej gałęzi (Umysł) jest raz w tekście nad zakładkami, nie w każdym z pięciu wierszy.
+                        if (!ma && powod != null && !Talenty.GalezZablokowana(galaz.Id))
+                        {
+                            foreach (string l in WidokWolny.Zawin("Teraz: " + powod + ".", ZnakowWZwartym))
+                            {
+                                w.Opis.Add((l, false));
+                            }
+                        }
+                        k.Decyzje.Add(w);
+                    }
+                    break;
+            }
+        }
+
+        /// <summary>Krótka nazwa zakładki: pierwsze słowo nazwy gałęzi, żeby sześć gałęzi mieściło się w dwóch rzędach.</summary>
+        public static string NazwaZakladki(string id)
+        {
+            switch (id)
+            {
+                case "postac": return "Postać";
+                case "cechy": return "Cechy";
+                case "klasa": return "Klasa";
+                case "wspomnienie": return "Wspomnienie";
+                default: return Talenty.Galezie.First(g => g.Id == id).Nazwa.Split(' ')[0];
+            }
         }
 
         private static void KafelkiBadan(SwiatWolny s, KafelkiWolne k)

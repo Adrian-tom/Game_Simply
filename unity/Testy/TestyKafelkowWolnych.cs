@@ -60,8 +60,8 @@ namespace GraSimply.Testy
         {
             var s = new SwiatWolny(42);
             KafelkiWolne k = KafelkiWolne.Z(s);
-            Harness.RowneCiagi("pasek akcji ma pięć kafelków",
-                               new List<string> { "a:buduj", "a:magazyn", "a:osada", "a:jedz", "a:spij" },
+            Harness.RowneCiagi("pasek akcji ma sześć kafelków",
+                               new List<string> { "a:buduj", "a:magazyn", "a:osada", "p:otworz", "a:jedz", "a:spij" },
                                k.Akcje.Select(a => a.Id).ToList());
             Harness.Rowne("poza trybem nie ma rzędu budowli", 0, k.Budowle.Count);
             Harness.Sprawdz("podpowiedź poza trybem to klawisze", WidokWolny.Podpowiedz(s).Contains("WASD"));
@@ -274,7 +274,7 @@ namespace GraSimply.Testy
             var pulpit = new Pulpit();
             var scena = new ScenaWolna();
             List<Napis> napisy = Zloz(pulpit, scena, s);
-            Harness.Rowne("pięć przycisków paska", 5, pulpit.PrzyciskiWolne.Count);
+            Harness.Rowne("sześć przycisków paska", 6, pulpit.PrzyciskiWolne.Count);
             Harness.Sprawdz("klawisze kafelków są narysowane", napisy.Any(n => n.Tekst == "[T]"));
             Przycisk magazyn = pulpit.PrzyciskiWolne.Single(b => b.Klawisz == "a:magazyn");
             napisy = Zloz(pulpit, scena, s, (magazyn.X + 4, magazyn.Y + 4));
@@ -282,7 +282,7 @@ namespace GraSimply.Testy
 
             Klik(s, "a:buduj");
             Zloz(pulpit, scena, s);
-            Harness.Rowne("w trybie pasek, zakładki, budowle i tło panelu", 5 + 5 + 4 + 1, pulpit.PrzyciskiWolne.Count);
+            Harness.Rowne("w trybie pasek, zakładki, budowle i tło panelu", 6 + 5 + 4 + 1, pulpit.PrzyciskiWolne.Count);
             Harness.Sprawdz("kafelek chaty ma swój identyfikator", pulpit.PrzyciskiWolne.Any(b => b.Klawisz == "b:chata"));
             SprawdzUklad(pulpit);
 

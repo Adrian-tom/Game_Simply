@@ -176,6 +176,10 @@ namespace GraSimply.Grafika
         /// <summary>Wiersz listy: ikona, nazwa i cały opis, który zawija się, gdy jest długi. Zwraca dół wiersza.</summary>
         private int Wiersz(Logika.Wolny.Kafelek k, int y)
         {
+            if (k.Zwarty)
+            {
+                return WierszZwarty(k, y);
+            }
             const int wciecie = 56;
             int w = SzerPanelu;
             int szerOpisu = w - wciecie - 8;
@@ -191,6 +195,35 @@ namespace GraSimply.Grafika
                 TekstMaly(stan, x + w - 8 - Szer(stan, true), y + 9, k.Stan.Value.Ok ? Styl.Aktywny.Przygaszony : Brak);
             }
             RysujOpis(k, x + wciecie, y + 34, szerOpisu);
+            Dodaj(k.Id, x, y, w, h);
+            return y + h;
+        }
+
+        /// <summary>Niski wiersz: nazwa (może jej nie być), potem każda część opisu w osobnej linii na całą szerokość panelu.</summary>
+        private int WierszZwarty(Logika.Wolny.Kafelek k, int y)
+        {
+            int w = SzerPanelu;
+            bool nazwa = !string.IsNullOrEmpty(k.Nazwa);
+            int h = 4 + (nazwa ? 22 : 0) + 22 * Math.Max(1, k.Opis.Count) + 4;
+            int x = LewaPanelu;
+            Tlo(k, x, y, w, h);
+            bool nad = Nad(x, y, w, h);
+            int ty = y + 4;
+            if (nazwa)
+            {
+                TekstMaly(k.Nazwa, x + 8, ty, !k.Dostepny && !k.Wybrany ? Styl.Aktywny.Przygaszony : nad ? Jasny : Styl.Aktywny.Wyrozniony);
+                if (k.Stan.HasValue)
+                {
+                    string stan = k.Stan.Value.Tekst;
+                    TekstMaly(stan, x + w - 8 - Szer(stan, true), ty, k.Stan.Value.Ok ? Styl.Aktywny.Przygaszony : Brak);
+                }
+                ty += 22;
+            }
+            foreach ((string tekst, bool ok) in k.Opis)
+            {
+                TekstMaly(tekst, x + 8, ty, ok ? Styl.Aktywny.Tekst : Brak);
+                ty += 22;
+            }
             Dodaj(k.Id, x, y, w, h);
             return y + h;
         }
@@ -304,10 +337,24 @@ namespace GraSimply.Grafika
             {
                 if (d.Opis.Count > 0)
                 {
+                    if (rzad)
+                    {
+                        y += 34 + Odstep;       // najpierw kończymy rząd przycisków (np. zakładki), potem idą pełne wiersze
+                        x = LewaPanelu;
+                        reszta = SzerPanelu;
+                        rzad = false;
+                    }
                     y = Wiersz(d, y) + 4;
                     continue;
                 }
-                int w = Math.Min(reszta, Szer(d.Nazwa, true) + 22);
+                int w = Math.Min(SzerPanelu, Szer(d.Nazwa, true) + 22);
+                if (rzad && w > reszta)
+                {
+                    y += 34 + Odstep;           // przycisk się nie mieści: nowy rząd
+                    x = LewaPanelu;
+                    reszta = SzerPanelu;
+                }
+                w = Math.Min(reszta, w);
                 Tlo(d, x, y, w, 34);
                 TekstMaly(d.Nazwa, x + 11, y + 6, Nad(x, y, w, 34) ? Jasny : Styl.Aktywny.Tekst);
                 Dodaj(d.Id, x, y, w, 34);
