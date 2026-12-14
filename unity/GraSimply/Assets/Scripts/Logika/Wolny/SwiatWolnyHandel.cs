@@ -195,6 +195,7 @@ namespace GraSimply.Logika.Wolny
                 Cel = p.Id, Dni = dni, Zostalo = dni, Wartosc = WartoscLadunku,
                 Ryzyko = Ryzyko(p.Odleglosc) / 100.0, Zakup = ZakupHandlu,
             });
+            UzyjAtrybutu("charyzma");
             Pisz($"Karawana rusza do: {p.Nazwa}. Powrót za {dni} dni, ryzyko napadu {Ryzyko(p.Odleglosc)}%.");
             Ladunek.Clear();
             PartnerHandlu = null;

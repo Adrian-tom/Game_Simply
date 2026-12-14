@@ -17,11 +17,11 @@ namespace GraSimply.Logika.Wolny
             var hud = new StanHud
             {
                 Imie = "Wędrowiec",
-                Klasa = "Przetrwanie",
-                Poziom = s.Dzien,
+                Klasa = s.KlasaBohatera ?? "Wędrowiec",
+                Poziom = s.PoziomBohatera,
                 Zloto = s.Obozowisko.Zloto,
                 Hp = (int)System.Math.Round(s.Hp),
-                MaxHp = 100,
+                MaxHp = (int)System.Math.Round(s.MaxHp),
                 Mana = (int)System.Math.Round(s.Energia),
                 MaxMana = 100,
                 Data = s.Czas,

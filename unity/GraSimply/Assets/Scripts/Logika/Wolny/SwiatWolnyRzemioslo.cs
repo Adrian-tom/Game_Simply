@@ -348,6 +348,10 @@ namespace GraSimply.Logika.Wolny
             p.Praca += sila * dt;
             if (bohater)
             {
+                PracaBohatera(dt);
+            }
+            if (bohater)
+            {
                 PostepPracy = (p.X, p.Y, Math.Min(1.0, p.Praca / e.Praca));
             }
             if (p.Praca < e.Praca)
@@ -363,11 +367,13 @@ namespace GraSimply.Logika.Wolny
             p.Etap++;
             if (p.Etap >= Etapy[p.Klucz].Length)
             {
+                DodajDoswiadczenie(20, "ukończona budowla");
                 Place.Remove((p.X, p.Y));
                 UkonczBudowle(p.Klucz, p.X, p.Y);
             }
             else if (Etapy[p.Klucz].Length > 1)
             {
+                DodajDoswiadczenie(10, "etap budowy");
                 Pisz($"{NazwaBudowli(p.Klucz)}: etap {p.Etap} z {Etapy[p.Klucz].Length} gotowy.");
             }
         }
@@ -421,6 +427,7 @@ namespace GraSimply.Logika.Wolny
             if (z.Praca >= z.Co.Praca)
             {
                 kolejka.RemoveAt(0);
+                UzyjAtrybutu("inteligencja");
                 if (z.Co.Narzedzie)
                 {
                     Narzedzia.Add(z.Co.Id);

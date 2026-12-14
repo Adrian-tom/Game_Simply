@@ -74,7 +74,7 @@ namespace GraSimply.Logika.Wolny
     public sealed partial class SwiatWolny
     {
         private const string Naglowek = "SimplyPrzetrwanie";
-        private const int WersjaZapisu = 5;
+        private const int WersjaZapisu = 6;
 
         /// <summary>Ustawiane o świcie: silnik gry zapisuje wtedy świat na dysk.</summary>
         public bool PotrzebnyZapis;
@@ -113,6 +113,19 @@ namespace GraSimply.Logika.Wolny
               _czasGry, _bylPrzybysz ? 1 : 0, Wybrany, _nastepnaFala, _nastepnyWloczega, _bylaNoc ? 1 : 0, Zabici, _nocPoprzednio ? 1 : 0);
             W("szczebel", Szczebel, SterujeBohaterem ? 1 : 0);
             W("zloto", Obozowisko.Zloto);
+            W("postac", KlasaBohatera ?? "-", Obozowisko.Exp, Obozowisko.Poziom, Obozowisko.PunktyTalentow, Bez(Obozowisko.Pochodzenie ?? "-"));
+            foreach (string k in Logika.Atrybuty.Kolejnosc)
+            {
+                W("atrybut", k, Atr(k), LicznikiAtrybutow.TryGetValue(k, out int uzycia) ? uzycia : 0);
+            }
+            foreach (string tal in Obozowisko.Talenty)
+            {
+                W("talent", Bez(tal));
+            }
+            foreach (string c in Obozowisko.Cechy)
+            {
+                W("cecha", Bez(c));
+            }
             StanBadan badania = Badania.Stan(Obozowisko);
             W("badania", badania.Aktualny ?? "-", badania.Zapas);
             foreach (string z in badania.Zrobione)
@@ -263,6 +276,23 @@ namespace GraSimply.Logika.Wolny
                     case "szczebel":
                         s.Szczebel = I(c[1]);
                         s.SterujeBohaterem = c.Length > 2 && c[2] == "1";
+                        break;
+                    case "postac":
+                        s.KlasaBohatera = c[1] == "-" ? null : c[1];
+                        s.Obozowisko.Exp = I(c[2]);
+                        s.Obozowisko.Poziom = I(c[3]);
+                        s.Obozowisko.PunktyTalentow = I(c[4]);
+                        s.Obozowisko.Pochodzenie = c[5] == "-" ? null : c[5];
+                        break;
+                    case "atrybut":
+                        s.Obozowisko.Atrybuty[c[1]] = I(c[2]);
+                        s.LicznikiAtrybutow[c[1]] = I(c[3]);
+                        break;
+                    case "talent":
+                        s.Obozowisko.Talenty.Add(c[1]);
+                        break;
+                    case "cecha":
+                        s.Obozowisko.Cechy.Add(c[1]);
                         break;
                     case "droga":
                         s.Drogi.Add((I(c[1]), I(c[2])));

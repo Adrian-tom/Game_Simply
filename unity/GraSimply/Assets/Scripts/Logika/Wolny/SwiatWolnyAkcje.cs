@@ -197,6 +197,8 @@ namespace GraSimply.Logika.Wolny
                 czesci.Add($"+{p.Value} {Nazwa(p.Key)}");
             }
             Pisz($"{char.ToUpperInvariant(opis.Czynnosc[0])}{opis.Czynnosc.Substring(1)}: {string.Join(", ", czesci)}.");
+            DodajDoswiadczenie(1, "zbiór");
+            UzyjAtrybutu("madrosc");
         }
 
         public static string Nazwa(string przedmiot)
@@ -386,7 +388,7 @@ namespace GraSimply.Logika.Wolny
             }
             else if (Glod > 30.0)
             {
-                Hp = Math.Min(100.0, Hp + godzin * 1.5);
+                Hp = Math.Min(MaxHp, Hp + godzin * 1.5);
             }
             if (Hp <= 0.0 && !Martwy && WalkaWlaczona)
             {

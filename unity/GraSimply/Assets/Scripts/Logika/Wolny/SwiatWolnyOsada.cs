@@ -89,6 +89,11 @@ namespace GraSimply.Logika.Wolny
             Obozowisko = new Gracz("Wędrowiec", "Wojownik", new Losowanie(seed & 0x7FFFFFFFL));
             Obozowisko.Osadnicy.Clear();
             Obozowisko.Wiezi.Clear();
+            // Wędrowiec: bez klasy, wszystkie atrybuty 10.
+            foreach (string k in Logika.Atrybuty.Kolejnosc)
+            {
+                Obozowisko.Atrybuty[k] = 10;
+            }
             Obozowisko.Chaty = 0;
             Obozowisko.Zloto = 0;
             Obozowisko.WObozie = true;

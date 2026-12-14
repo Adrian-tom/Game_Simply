@@ -99,7 +99,7 @@ namespace GraSimply.Logika.Wolny
             }
             if (s.WalkaWlaczona && s.CzyNoc && !s.TrybMiasta && !s.TrybBudowy && !s.PanelOtwarty)
             {
-                foreach ((string id, string nazwa, string klawisz, double _) in SwiatWolny.Specjalne)
+                foreach ((string id, string nazwa, string klawisz, double _) in s.SpecjalneTeraz)
                 {
                     double zostalo = s.Odnowienie.TryGetValue(id, out double o) ? o : 0;
                     var c = new Kafelek { Id = "s:" + id, Nazwa = nazwa, Ikona = id, Dostepny = zostalo <= 0 };

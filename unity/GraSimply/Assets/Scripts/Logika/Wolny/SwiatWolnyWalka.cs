@@ -197,6 +197,7 @@ namespace GraSimply.Logika.Wolny
                 Kierunek = (_unikX, _unikY);
                 Zuzyj(22);
                 Zacznij(AkcjaBohatera.Unik, 0.38);
+                UzyjAtrybutu("zrecznosc");
                 _nietykalny = Math.Max(_nietykalny, 0.28);
                 return 0.0;
             }
@@ -325,6 +326,8 @@ namespace GraSimply.Logika.Wolny
 
         private void ZadajWrogowi(Wrog g, double obrazenia, bool ciezki)
         {
+            obrazenia *= MnoznikObrazen(g);
+            UzyjAtrybutu("sila");
             g.Hp -= obrazenia;
             Zdarzenia.Add(new ZdarzenieWalki { X = g.X, Y = g.Y, Rodzaj = "trafienie" });
             if (g.Hp <= 0)
@@ -332,6 +335,7 @@ namespace GraSimply.Logika.Wolny
                 g.Stan = StanWroga.Martwy;
                 g.Timer = 2.2;
                 Zabici++;
+                DodajDoswiadczenie(DoswiadczenieZaWroga(g.Typ), "zabity wróg");
                 return;
             }
             // Wojownika przerywa dopiero mocny cios; słabszych każdy.
@@ -343,6 +347,11 @@ namespace GraSimply.Logika.Wolny
             {
                 g.Stan = StanWroga.Idzie;
             }
+        }
+
+        private static int DoswiadczenieZaWroga(TypWroga typ)
+        {
+            return typ == TypWroga.Slugus ? 5 : typ == TypWroga.Lotr ? 10 : typ == TypWroga.Mag ? 12 : 25;
         }
 
         private static void Oglusz(Wrog g, double czas)
@@ -370,7 +379,7 @@ namespace GraSimply.Logika.Wolny
             {
                 return;
             }
-            foreach ((string i, string _, string _, double czas) in Specjalne)
+            foreach ((string i, string _, string _, double czas) in SpecjalneTeraz)
             {
                 if (i != id || (Odnowienie.TryGetValue(id, out double zostalo) && zostalo > 0))
                 {
@@ -409,6 +418,7 @@ namespace GraSimply.Logika.Wolny
             {
                 obrazenia *= 0.75;
             }
+            obrazenia *= MnoznikRan();
             if (Spi)
             {
                 Spi = false;
@@ -421,6 +431,7 @@ namespace GraSimply.Logika.Wolny
                 if (_czasBloku <= OknoParowania)
                 {
                     Riposta = CzasRiposty;
+                    UzyjAtrybutu("zrecznosc");
                     Zdarzenia.Add(new ZdarzenieWalki { X = X, Y = Y, Rodzaj = "parowanie" });
                     return true;
                 }
@@ -452,6 +463,11 @@ namespace GraSimply.Logika.Wolny
         {
             if (Hp <= 0 && !Martwy)
             {
+                if (UratujPrzedSmiercia())
+                {
+                    Hp = 1.0;
+                    return;
+                }
                 Smierc();
             }
         }
@@ -471,7 +487,7 @@ namespace GraSimply.Logika.Wolny
                 dom = Budowle.First(b => b.Value == "spiwor").Key;
             }
             (X, Y) = dom.HasValue ? WolnyPunktObok(dom.Value.X, dom.Value.Y) : (0.5, 0.5);
-            Hp = 70.0;
+            Hp = 0.7 * MaxHp;
             Glod = Math.Max(Glod, 45.0);
             Energia = Math.Max(Energia, 45.0);
             Wytrzymalosc = MaxWytrzymalosc;

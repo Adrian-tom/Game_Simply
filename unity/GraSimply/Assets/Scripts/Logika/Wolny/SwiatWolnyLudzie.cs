@@ -215,6 +215,7 @@ namespace GraSimply.Logika.Wolny
             Postacie.Add(p);
             Wybrany = Obozowisko.Osadnicy.Count - 1;
             Pisz($"{Gosc.O.Imie} zostaje w osadzie.");
+            UzyjAtrybutu("charyzma");
             SprawdzSzczebel();
             Gosc = null;
             GoscOtwarty = false;

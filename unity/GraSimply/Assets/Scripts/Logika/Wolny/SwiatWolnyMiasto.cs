@@ -102,6 +102,7 @@ namespace GraSimply.Logika.Wolny
             while (Szczebel + 1 < Szczeble.Length && BrakiSzczebla().Count == 0)
             {
                 Szczebel++;
+                DodajDoswiadczenie(100, "awans osady");
                 PotrzebnyZapis = true;
                 Pisz($"Osada rośnie: to już {NazwaSzczebla.ToLowerInvariant()}!");
                 if (TrybMiasta)
