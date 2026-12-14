@@ -147,7 +147,7 @@ namespace GraSimply.Logika.Wolny
                 return linie;
             }
             PartnerHandlowy p = SwiatWolny.Partner(s.PartnerHandlu);
-            linie.Add($"Do: {p.Nazwa}, {p.Odleglosc * 2 + 1} dni w obie strony, ryzyko {SwiatWolny.Ryzyko(p.Odleglosc)}%.");
+            linie.Add($"Do: {p.Nazwa}, {p.Odleglosc * 2 + 1} dni w obie strony, ryzyko {(int)System.Math.Round(100 * s.RyzykoKarawany(p.Odleglosc))}%.");
             linie.Add($"Ładunek {s.Ladunek.Values.Sum()}/{s.Ladownosc}, wartość {s.WartoscLadunku} zł. Klik w towar dokłada {SwiatWolny.PorcjaLadunku}.");
             return linie;
         }

@@ -215,7 +215,7 @@ namespace GraSimply.Logika.Wolny
             {
                 DobaLudzi();
             }
-            else if (Osada.WolneChaty(Obozowisko) > 0 && (!_bylPrzybysz || _rng.Losowa() < SzansaPrzybysza))
+            else if (Osada.WolneChaty(Obozowisko) > 0 && (!_bylPrzybysz || _rng.Losowa() < SzansaPrzybysza + PremiaPrzybysza))
             {
                 _bylPrzybysz = true;
                 Osada.ZatrudnijOsadnika(Obozowisko, _rng, "bezczynny", true);

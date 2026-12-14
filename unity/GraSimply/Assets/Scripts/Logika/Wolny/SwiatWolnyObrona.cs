@@ -99,7 +99,7 @@ namespace GraSimply.Logika.Wolny
                 {
                     _rytmWiez[b.Key] = RytmWiezy;
                     Strzaly.Add(new Strzala { X0 = wx, Y0 = wy, X1 = cel.X, Y1 = cel.Y });
-                    ZadajWrogowi(cel, ObrazeniaWiezy, false);
+                    ZadajWrogowi(cel, ObrazeniaWiezy * MnoznikStratega, false);
                 }
             }
             foreach (PostacOsadnika p in Postacie)
@@ -149,7 +149,7 @@ namespace GraSimply.Logika.Wolny
                 {
                     p.AtakCd = 1.1;
                     p.Ataki++;
-                    ZadajWrogowi(g, straznik ? 13 : 7, false);
+                    ZadajWrogowi(g, (straznik ? 13 : 7) * MnoznikStratega, false);
                 }
                 return;
             }

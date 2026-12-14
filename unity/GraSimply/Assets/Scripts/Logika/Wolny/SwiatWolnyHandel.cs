@@ -79,7 +79,7 @@ namespace GraSimply.Logika.Wolny
 
         public int WozyKarawanseraju => Budowle.Values.Count(b => b == "karawanseraj");
 
-        public int Ladownosc => PojemnoscWozu * Math.Max(1, WozyKarawanseraju);
+        public int Ladownosc => PojemnoscWozu * Math.Max(1, WozyKarawanseraju) * MnoznikLadownosci;
 
         private Dictionary<string, double> Mnozniki(string partner)
         {
@@ -104,6 +104,7 @@ namespace GraSimply.Logika.Wolny
             {
                 w *= 1.25;
             }
+            w *= MnoznikCenHandlu(kupno);
             return Math.Max(1, (int)Math.Round(w));
         }
 
@@ -193,10 +194,10 @@ namespace GraSimply.Logika.Wolny
             Karawany.Add(new Karawana
             {
                 Cel = p.Id, Dni = dni, Zostalo = dni, Wartosc = WartoscLadunku,
-                Ryzyko = Ryzyko(p.Odleglosc) / 100.0, Zakup = ZakupHandlu,
+                Ryzyko = RyzykoKarawany(p.Odleglosc), Zakup = ZakupHandlu,
             });
             UzyjAtrybutu("charyzma");
-            Pisz($"Karawana rusza do: {p.Nazwa}. Powrót za {dni} dni, ryzyko napadu {Ryzyko(p.Odleglosc)}%.");
+            Pisz($"Karawana rusza do: {p.Nazwa}. Powrót za {dni} dni, ryzyko napadu {(int)Math.Round(100 * RyzykoKarawany(p.Odleglosc))}%.");
             Ladunek.Clear();
             PartnerHandlu = null;
             ZakupHandlu = null;
@@ -237,7 +238,7 @@ namespace GraSimply.Logika.Wolny
 
         private void PowrotKarawany(Karawana k)
         {
-            int zysk = (int)(k.Wartosc * (1.0 - k.Strata));
+            int zysk = (int)(k.Wartosc * (1.0 - k.Strata) * MnoznikZlotaKarawany);
             string wiesc = $"Karawana wraca z: {Partner(k.Cel).Nazwa}, +{zysk} zł.";
             if (k.Zakup != null && zysk > 0)
             {
